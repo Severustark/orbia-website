@@ -1,0 +1,179 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { roles, teamSizes, interests } from '@/lib/demo';
+import { sourceTools, toolNames } from '@/data/site';
+const steps = [
+  { n: '01', t: 'We listen first', b: 'How your team decides today, where context gets lost, which tools hold the evidence.' },
+  { n: '02', t: 'Live walkthrough', b: 'Orbia on a sample workspace: evidence flow, approvals, Memory Explorer and a spec.' },
+  { n: '03', t: 'Your next step', b: 'If it fits, we set up Orbia on your own sources as a design partner.' },
+];
+const field = 'w-full rounded-xl border border-line bg-white px-4 py-3.5 text-[16px] text-ink placeholder:text-muted/70 transition-colors focus:border-ink focus:outline-none aria-[invalid=true]:border-[#c2321f]';
+---
+<BaseLayout title="Get a Live Demo" description="See Orbia on your own product decisions in a 30-minute call with the founders.">
+  <section class="relative isolate overflow-hidden bg-ink pt-36 pb-24 text-white sm:pt-44">
+    <img src="/images/space-1920.webp" alt="" aria-hidden="true" class="absolute inset-0 -z-10 h-full w-full animate-drift object-cover opacity-50" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink/30 via-ink/70 to-ink"></div>
+    <div class="container-x grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+      <div class="flex flex-col gap-7 lg:pt-6">
+        <span class="eyebrow inline-flex items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-white/80"><span class="h-1.5 w-1.5 rounded-full bg-mars"></span>Get a Live Demo</span>
+        <h1 class="text-[42px] leading-[1.03] font-semibold tracking-[-0.035em] sm:text-[60px]">See Orbia on your <span class="mark">own decisions.</span></h1>
+        <p class="lead text-white/72">30 minutes with the founders. Leave your company email and we reply within one business day.</p>
+        <ol class="mt-2 flex flex-col gap-5 border-t border-white/10 pt-7">
+          {steps.map((s) => (
+            <li class="flex gap-5">
+              <span class="font-mono text-[13px] text-mars">{s.n}</span>
+              <div><p class="text-[17px] font-semibold">{s.t}</p><p class="text-[15px] leading-relaxed text-white/60">{s.b}</p></div>
+            </li>
+          ))}
+        </ol>
+        <p class="text-[14px] text-white/55">Not a sales pitch. We start with how your team decides today.</p>
+      </div>
+
+      <div class="rounded-3xl bg-white p-6 text-ink shadow-2xl sm:p-10">
+        <form id="demo-form" novalidate class="flex flex-col gap-5" data-form>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="flex flex-col gap-2">
+              <label for="name" class="text-[14px] font-semibold">Full name *</label>
+              <input id="name" name="name" autocomplete="name" required class={field} aria-describedby="name-err" />
+              <span id="name-err" class="err text-[13px] text-[#c2321f]" data-err="name"></span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="company" class="text-[14px] font-semibold">Company *</label>
+              <input id="company" name="company" autocomplete="organization" required class={field} aria-describedby="company-err" />
+              <span id="company-err" class="err text-[13px] text-[#c2321f]" data-err="company"></span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="email" class="text-[14px] font-semibold">Company email *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" class={field} aria-describedby="email-err email-hint" />
+            <span id="email-hint" class="text-[13px] text-muted" data-hint>Use your work address. Personal addresses like Gmail or Hotmail aren't accepted.</span>
+            <span id="email-err" class="err text-[13px] text-[#c2321f]" data-err="email"></span>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="flex flex-col gap-2">
+              <label for="role" class="text-[14px] font-semibold">Role</label>
+              <select id="role" name="role" class={field}>{roles.map((r) => <option>{r}</option>)}</select>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="teamSize" class="text-[14px] font-semibold">Team size</label>
+              <select id="teamSize" name="teamSize" class={field}>{teamSizes.map((r) => <option>{r}</option>)}</select>
+            </div>
+          </div>
+          <fieldset class="flex flex-col gap-2.5">
+            <legend class="mb-2.5 text-[14px] font-semibold">I'm interested in</legend>
+            <div class="grid grid-cols-2 gap-2">
+              {interests.map((x, i) => (
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-line px-4 py-3 text-[15px] font-medium has-checked:border-ink has-checked:bg-sand">
+                  <input type="radio" name="interest" value={x} checked={i === 0} class="accent-[#e05633]" />{x}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset class="flex flex-col gap-2.5">
+            <legend class="mb-2.5 text-[14px] font-semibold">Where does your product context live today? <span class="font-normal text-muted">(optional)</span></legend>
+            <div class="flex flex-wrap gap-2">
+              {sourceTools.map((t) => (
+                <label class="tool flex cursor-pointer items-center gap-2 rounded-full border border-line px-3 py-2 text-[14px] font-medium transition-colors has-checked:border-ink has-checked:bg-ink has-checked:text-white">
+                  <input type="checkbox" name="tools" value={toolNames[t]} class="sr-only" />
+                  <img src={`/images/icons/${t}.png`} alt="" class="h-5 w-5" loading="lazy" />{toolNames[t]}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="flex flex-col gap-2">
+            <label for="message" class="text-[14px] font-semibold">What's the hardest decision your team faces right now? <span class="font-normal text-muted">(optional)</span></label>
+            <textarea id="message" name="message" rows="3" class={field}></textarea>
+          </div>
+          <div class="hidden" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="flex items-start gap-3 text-[14px] leading-relaxed text-muted">
+            <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 accent-[#e05633]" aria-describedby="consent-err" />
+            <span>I agree that Orbia may contact me about my request and process my data as described in the <a href="/legal/privacy" class="underline">Privacy Notice</a> and <a href="/legal/kvkk" class="underline">KVKK notice</a>.</span>
+          </label>
+          <span id="consent-err" class="err -mt-3 text-[13px] text-[#c2321f]" data-err="consent"></span>
+          <div class="form-msg hidden rounded-xl bg-mars-soft px-4 py-3 text-[14px] text-[#8a2a12]" role="alert"></div>
+          <button type="submit" class="btn-mars w-full !py-4 text-[16px] disabled:opacity-60">
+            <span class="label">Request my demo</span><span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="done hidden flex-col items-start gap-5 py-6" role="status" tabindex="-1">
+          <span class="flex h-14 w-14 items-center justify-center rounded-full bg-ink text-[22px] text-white" aria-hidden="true">✓</span>
+          <h2 class="text-[32px] leading-tight font-semibold tracking-[-0.02em]">Thanks, <span data-first>there</span>. <span class="mark">We got it.</span></h2>
+          <p class="text-[16px] leading-relaxed text-muted">We sent a confirmation to <strong class="text-ink" data-email></strong>. A founder will reply within one business day to find a time.</p>
+          <a href="/platform" class="link-arrow">Meanwhile, explore the platform</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { isCompanyEmail } from '@/lib/email';
+  const form = document.querySelector<HTMLFormElement>('[data-form]')!;
+  const email = form.querySelector<HTMLInputElement>('#email')!;
+  const msg = form.querySelector<HTMLElement>('.form-msg')!;
+  const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const done = document.querySelector<HTMLElement>('.done')!;
+
+  const prefill = new URLSearchParams(location.search).get('email');
+  if (prefill) email.value = prefill;
+
+  const setErr = (name: string, text: string) => {
+    const el = form.querySelector<HTMLElement>(`[data-err="${name}"]`);
+    const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
+    if (el) el.textContent = text;
+    if (input) input.setAttribute('aria-invalid', text ? 'true' : 'false');
+  };
+  const checkEmail = () => {
+    const v = email.value.trim();
+    if (!v) return setErr('email', '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return setErr('email', 'Please enter a valid email address.');
+    setErr('email', isCompanyEmail(v) ? '' : 'Please use your company email address.');
+  };
+  email.addEventListener('blur', checkEmail);
+  email.addEventListener('input', () => email.getAttribute('aria-invalid') === 'true' && checkEmail());
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.classList.add('hidden');
+    ['name', 'company', 'email', 'consent'].forEach((n) => setErr(n, ''));
+    const fd = new FormData(form);
+    const body = {
+      name: String(fd.get('name') ?? ''),
+      company: String(fd.get('company') ?? ''),
+      email: String(fd.get('email') ?? ''),
+      role: String(fd.get('role') ?? ''),
+      teamSize: String(fd.get('teamSize') ?? ''),
+      interest: String(fd.get('interest') ?? 'Live demo'),
+      tools: fd.getAll('tools').map(String),
+      message: String(fd.get('message') ?? ''),
+      consent: fd.get('consent') === 'on',
+      website: String(fd.get('website') ?? ''),
+    };
+    btn.disabled = true;
+    btn.querySelector('.label')!.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/demo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const out = await res.json().catch(() => ({ ok: false }));
+      if (res.ok && out.ok) {
+        form.classList.add('hidden');
+        done.classList.remove('hidden');
+        done.classList.add('flex');
+        done.querySelector('[data-first]')!.textContent = body.name.trim().split(' ')[0] || 'there';
+        done.querySelector('[data-email]')!.textContent = body.email;
+        done.focus();
+        return;
+      }
+      for (const [k, v] of Object.entries(out.fieldErrors ?? {})) setErr(k, String(v));
+      msg.textContent = out.error ?? 'Something went wrong. Please try again.';
+      msg.classList.remove('hidden');
+      form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    } catch {
+      msg.textContent = 'Network error. Please try again.';
+      msg.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.querySelector('.label')!.textContent = 'Request my demo';
+    }
+  });
+</script>

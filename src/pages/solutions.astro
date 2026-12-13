@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import ProblemToggle from '@/components/anim/ProblemToggle.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+import { difference, roles } from '@/data/site';
+const compare = [
+  ['Memory', 'Lasts one session', 'Permanent knowledge graph'],
+  ['Context', 'Rebuilt for every task', 'Already linked and approved'],
+  ['Relationships', 'Shallow, inferred on the fly', 'Structural, from evidence to code'],
+  ['Past decisions', 'Unknown', 'Known, with the reasons why'],
+  ['Human approval', 'None', 'Every relationship and spec'],
+  ['Outcome learning', 'None', 'Results fed back into memory'],
+];
+const statements = [
+  { t: 'Not a feedback inbox.', b: 'Orbia does not stop at tagging feedback. It links evidence to decisions and to the code that shipped.' },
+  { t: 'Not another agent.', b: 'Orbia does not write your code. It gives the agents you already use the memory they lack.' },
+  { t: 'Not a black box.', b: 'Every recommendation shows its evidence, and nothing enters memory without a person approving it.' },
+];
+---
+<BaseLayout title="Solutions" description="What breaks when product context is scattered, what Orbia changes, and how it helps founders, product leads and engineering leads.">
+  <PageHero
+    eyebrow="Solutions"
+    title={'Building is cheap now. <span class="mark">Building the right thing</span> isn\'t.'}
+    lead="AI coding agents made implementation fast. The bottleneck moved upstream: knowing what to build, why, and what was tried before. That is the problem Orbia solves."
+    secondary={{ label: 'See the problems', href: '#problems' }}
+  />
+
+  <section id="problems" class="scroll-mt-24 bg-white py-24 sm:py-32">
+    <div class="container-x flex flex-col gap-12">
+      <SectionHeading align="split" eyebrow="Skip the noise" title={'Three problems. <span class="mark">Three results.</span>'} lead="Every product team we talk to hits the same three walls. Switch to Result to see what changes." />
+      <ProblemToggle />
+    </div>
+  </section>
+
+  <section class="bg-ink py-20 text-white sm:py-24">
+    <div class="container-x"><div class="grid divide-y divide-white/10 overflow-hidden rounded-3xl border border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0" data-reveal-stagger>
+      {statements.map((s) => (
+        <div class="flex flex-col gap-3 p-8 sm:p-10" data-reveal>
+          <h3 class="text-[26px] leading-tight font-semibold tracking-[-0.02em]">{s.t}</h3>
+          <p class="text-[15px] leading-relaxed text-white/65">{s.b}</p>
+        </div>
+      ))}
+    </div></div>
+  </section>
+
+  <section id="difference" class="scroll-mt-24 bg-cream py-24 sm:py-32">
+    <div class="container-x flex flex-col gap-12">
+      <SectionHeading align="split" eyebrow="The Orbia difference" title={'Agents connect. <span class="mark">Orbia remembers.</span>'} lead={difference.intro} />
+      <div class="overflow-x-auto rounded-3xl bg-white" data-reveal>
+        <table class="w-full min-w-[640px] text-left text-[15px]">
+          <thead>
+            <tr class="border-b border-line">
+              <th class="w-1/4 p-6 font-mono text-[12px] font-medium tracking-widest text-muted" scope="col"> </th>
+              <th class="p-6" scope="col"><span class="eyebrow text-muted">{difference.agents.label}</span><span class="mt-1 block text-[18px] font-semibold">{difference.agents.title}</span></th>
+              <th class="bg-ink p-6 text-white" scope="col"><span class="eyebrow text-mars">{difference.orbia.label}</span><span class="mt-1 block text-[18px] font-semibold">{difference.orbia.title}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {compare.map(([k, a, o], i) => (
+              <tr class:list={[i < compare.length - 1 && 'border-b border-line']}>
+                <th scope="row" class="p-6 font-semibold">{k}</th>
+                <td class="p-6 text-muted"><span class="mr-2 text-muted">−</span>{a}</td>
+                <td class="bg-ink p-6 text-white"><span class="mr-2 font-semibold text-mars">+</span>{o}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles" class="scroll-mt-24 bg-white py-24 sm:py-32">
+    <div class="container-x flex flex-col gap-12">
+      <SectionHeading align="split" eyebrow="By role" title={'Built for the people who <span class="mark">decide and build.</span>'} lead="For AI-native product companies where a small team moves fast with coding agents, and every wrong bet costs a sprint." />
+      <div class="grid gap-4 md:grid-cols-3" data-reveal-stagger>
+        {roles.map((r, i) => (
+          <article class:list={['flex flex-col gap-5 rounded-3xl p-8', i === 0 ? 'bg-mars text-ink' : i === 1 ? 'bg-sand' : 'bg-navy text-white']} data-reveal>
+            <span class:list={['font-mono text-[13px]', i === 0 ? 'text-ink' : i === 1 ? 'text-mars-deep' : 'text-white/75']}>0{i + 1}</span>
+            <h3 class="text-[26px] font-semibold tracking-[-0.02em]">{r.title}</h3>
+            <p class:list={['text-[15px] leading-relaxed', i === 1 ? 'text-muted' : i === 0 ? 'text-ink font-medium' : 'text-white/75']}>{r.body}</p>
+            <ul class:list={['mt-auto flex flex-col gap-2.5 border-t pt-5 text-[15px]', i === 0 ? 'border-ink/20' : i === 1 ? 'border-line' : 'border-white/20']}>
+              {r.points.map((p) => <li class="flex gap-2.5"><span aria-hidden="true">→</span>{p}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+/** Pensor-style step tracker under the home hero, with a signal travelling across the four pillars. */
+import { pillars } from '@/data/site';
+---
+<div class="tracker mt-10 w-full max-w-[920px] rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md sm:p-8" data-reveal>
+  <div class="relative">
+    <div class="absolute left-[12px] right-[12px] top-[11px] h-px bg-white/15" aria-hidden="true"></div>
+    <div class="signal absolute top-[6px] h-3 w-3 rounded-full bg-mars shadow-[0_0_16px_4px_rgba(224,86,51,0.8)]" aria-hidden="true"></div>
+    <ol class="relative grid grid-cols-2 gap-y-6 sm:grid-cols-4">
+      {pillars.map((p, i) => (
+        <li class="step flex flex-col gap-2" style={`--i:${i}`}>
+          <span class="dotp h-6 w-6 rounded-full border-2 border-white/25 bg-ink"></span>
+          <span class="font-mono text-[12px] text-white/50">{p.n}</span>
+          <span class="eyebrow text-white">{p.key}</span>
+          <span class="text-[14px] text-white/65">{p.label}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<style>
+  .signal { left: 6px; animation: travel 7s cubic-bezier(.6,0,.4,1) infinite; }
+  @keyframes travel { 0% { left: 6px; opacity: 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { left: calc(100% - 18px); opacity: 0; } }
+  .dotp { animation: light 7s infinite; animation-delay: calc(var(--i) * 1.75s); }
+  @keyframes light { 0%, 100% { border-color: rgb(255 255 255 / 0.25); background: var(--color-ink); } 8%, 30% { border-color: var(--color-mars); background: var(--color-mars); } }
+  @media (max-width: 639px) { .signal, .tracker .absolute.h-px { display: none; } }
+</style>

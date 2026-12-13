@@ -1,0 +1,27 @@
+---
+title: 'What is an agent-ready spec?'
+description: 'A spec a coding agent can build from without asking you the same questions again. Here is what goes into one.'
+date: 2026-11-24
+category: Guide
+readingTime: 6
+---
+
+Coding agents are good at following instructions and bad at guessing intent. Give one a vague ticket and you get confident code that solves the wrong problem. An **agent-ready spec** closes that gap.
+
+## The five parts
+
+An agent-ready spec carries the context a senior engineer would ask for before starting:
+
+- **Objective.** The problem in one or two sentences, tied to the evidence behind it.
+- **Scope.** What is in, and just as important, what is out.
+- **Acceptance criteria.** Concrete, testable statements, including edge cases.
+- **History.** Past technical and product decisions that constrain this work, with links.
+- **Implementation context.** Relevant services, data models and known pitfalls.
+
+## The readiness score
+
+The most expensive spec is the one that looks complete but is not. Orbia scores each spec for readiness and lists the scenarios it could not resolve, for example *"existing users who sign in with a password"* on an SSO spec. A PM fills the gaps, approves, and only then does the spec go to the agent.
+
+## Why it matters
+
+Without this, every session with a coding agent starts from zero: you paste context, explain history, correct assumptions. With an agent-ready spec, the context travels with the work, and the agent can ask Orbia instead of asking you.

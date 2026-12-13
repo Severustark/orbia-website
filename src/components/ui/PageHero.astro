@@ -1,0 +1,41 @@
+---
+/**
+ * Dark hero with the space photo. Title accepts HTML so one word can be
+ * wrapped in <span class="mark">…</span> for the mars accent.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  size?: 'xl' | 'lg';
+  align?: 'left' | 'center';
+}
+const { eyebrow, title, lead, primary = { label: 'Get a Live Demo', href: '/demo' }, secondary, size = 'lg', align = 'left' } = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-ink text-white">
+  <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 900px)" srcset="/images/space-1280.webp" type="image/webp" />
+      <source srcset="/images/space-1920.webp" type="image/webp" />
+      <img src="/images/space-1920.jpg" alt="" class="h-full w-full animate-drift object-cover opacity-90" fetchpriority="high" />
+    </picture>
+    <div class="absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_100%,rgba(28,24,21,0.95)_10%,rgba(28,24,21,0.35)_60%,rgba(28,24,21,0.2)_100%)]"></div>
+    <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink"></div>
+  </div>
+  <div class:list={['container-x', size === 'xl' ? 'pt-44 pb-24 sm:pt-52 sm:pb-28' : 'pt-40 pb-20 sm:pt-48 sm:pb-24', align === 'center' && 'text-center']}>
+    <div class:list={['flex flex-col gap-7', align === 'center' ? 'items-center' : 'items-start']}>
+      <span class="eyebrow inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-white/80 backdrop-blur" data-reveal>
+        <span class="h-1.5 w-1.5 rounded-full bg-mars shadow-[0_0_10px_2px_rgba(224,86,51,0.7)]"></span>{eyebrow}
+      </span>
+      <h1 class:list={[size === 'xl' ? 'h-display max-w-[16ch]' : 'text-[40px] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[56px] lg:text-[68px] max-w-[18ch]']} data-reveal set:html={title} />
+      {lead && <p class="lead max-w-[60ch] text-white/72" data-reveal set:html={lead} />}
+      <div class="flex flex-wrap gap-3" data-reveal>
+        <a href={primary.href} class="btn-mars">{primary.label}<span aria-hidden="true">→</span></a>
+        {secondary && <a href={secondary.href} class="btn-ghost-dark">{secondary.label}</a>}
+      </div>
+      <slot />
+    </div>
+  </div>
+</section>

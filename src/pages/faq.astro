@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+import { faqs } from '@/data/site';
+
+const groups = [
+  { title: 'Product', items: [0, 1, 3] },
+  { title: 'Human-in-the-Loop', items: [2, 5, 6] },
+  { title: 'Security & data', items: [4] },
+  { title: 'Integrations & agents', items: [7, 8] },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const prompt = encodeURIComponent('What is Orbia (get-orbia.com), the intelligence layer for product teams, and how is it different from product feedback tools?');
+const askLinks = [
+  { label: 'ChatGPT', href: `https://chatgpt.com/?q=${prompt}` },
+  { label: 'Claude', href: `https://claude.ai/new?q=${prompt}` },
+  { label: 'Perplexity', href: `https://www.perplexity.ai/search?q=${prompt}` },
+];
+---
+<BaseLayout title="FAQ" description="Answers about Orbia: agent-ready specs, human-in-the-loop, the Closed-Loop, security and integrations.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
+  <PageHero
+    eyebrow="FAQ"
+    title={'Straight answers. <span class="mark">No fine print.</span>'}
+    lead="What teams ask before they connect their first source. If your question is not here, ask us on a demo call."
+  />
+
+  <section class="bg-white py-24 sm:py-28">
+    <div class="container-x grid gap-14 lg:grid-cols-[280px_1fr]">
+      <nav aria-label="FAQ topics" class="hidden lg:block">
+        <ul class="sticky top-28 flex flex-col gap-1">
+          {groups.map((g) => <li><a href={`#${g.title.toLowerCase().replace(/[^a-z]+/g, '-')}`} class="block rounded-xl px-4 py-2.5 text-[15px] font-medium text-muted transition-colors hover:bg-sand hover:text-ink">{g.title}</a></li>)}
+        </ul>
+      </nav>
+      <div class="flex flex-col gap-14">
+        {groups.map((g) => (
+          <div id={g.title.toLowerCase().replace(/[^a-z]+/g, '-')} class="scroll-mt-28 flex flex-col gap-3" data-reveal>
+            <h2 class="eyebrow mb-2 text-mars-deep">{g.title}</h2>
+            {g.items.map((i) => (
+              <details class="group rounded-2xl bg-sand px-6 py-5 transition-colors open:bg-ink open:text-white">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px] font-semibold tracking-[-0.01em]">
+                  {faqs[i].q}<span class="text-[24px] text-mars transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p class="max-w-[70ch] pt-3 text-[16px] leading-relaxed text-white/75">{faqs[i].a}</p>
+              </details>
+            ))}
+          </div>
+        ))}
+        <div class="flex flex-col gap-4 rounded-3xl border border-line p-7 sm:flex-row sm:items-center sm:justify-between" data-reveal>
+          <div>
+            <p class="text-[18px] font-semibold">Prefer to ask your AI?</p>
+            <p class="text-[15px] text-muted">Open a pre-filled question about Orbia in your assistant.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {askLinks.map((l) => <a href={l.href} target="_blank" rel="noopener" class="btn-ghost !py-2.5">{l.label} ↗</a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

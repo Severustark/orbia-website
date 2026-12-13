@@ -1,0 +1,134 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import IntegrationFlow from '@/components/anim/IntegrationFlow.astro';
+import LoopCycle from '@/components/anim/LoopCycle.astro';
+import OrbitSystem from '@/components/anim/OrbitSystem.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+import { sourceTools, agentTools, toolNames, orbitInputs } from '@/data/site';
+const security = [
+  'Human approval on every relationship and spec',
+  'Data isolated per workspace',
+  'Credentials encrypted at rest',
+  'Role-based access',
+  'Append-only audit log of every approval',
+  'Emails and phone numbers pseudonymized before AI processing',
+  'Every answer links back to its sources',
+  'Never used to train models',
+  'You choose which sources and channels connect',
+  'KVKK and GDPR-aligned data processing',
+];
+---
+<BaseLayout title="Platform" description="Integrations, the Closed-Loop, Memory Explorer and security: how Orbia turns raw signals into a human-approved product memory.">
+  <PageHero
+    eyebrow="Orbia platform"
+    title={'One memory. Every signal. <span class="mark">Every decision.</span>'}
+    lead="Orbia sits between the tools where evidence lives and the agents that build. It links, remembers and hands over context, with a person approving every step that matters."
+    secondary={{ label: 'See the integrations', href: '#integrations' }}
+  />
+
+  <section id="integrations" class="scroll-mt-24 bg-cream py-24 sm:py-32">
+    <div class="container-x flex flex-col gap-14">
+      <SectionHeading
+        align="split"
+        eyebrow="Integrations"
+        title={'Raw signals in. <span class="mark">Context</span> out.'}
+        lead="Gray is raw data from your tools. It passes through the Orbia Intelligence Layer, where it is clustered, linked and approved, and comes out as color: context your agents can act on."
+      />
+      <div class="rounded-3xl bg-white p-4 shadow-[0_30px_80px_-40px_rgba(28,24,21,0.25)] sm:p-8" data-reveal>
+        <IntegrationFlow />
+      </div>
+      <div class="grid gap-4 md:grid-cols-2" data-reveal-stagger>
+        <div class="rounded-3xl bg-white p-7" data-reveal>
+          <span class="eyebrow text-muted">Sources · {sourceTools.length}</span>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {sourceTools.map((t) => <span class="chip border border-line bg-white py-2"><img src={`/images/icons/${t}.png`} alt="" class="h-5 w-5" loading="lazy" />{toolNames[t]}</span>)}
+          </div>
+        </div>
+        <div class="rounded-3xl bg-ink p-7 text-white" data-reveal>
+          <span class="eyebrow text-mars">Agents · {agentTools.length}</span>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {agentTools.map((t) => <span class="chip bg-white/10 py-2"><img src={`/images/icons/${t}.png`} alt="" class="h-5 w-5 rounded" loading="lazy" />{toolNames[t]}</span>)}
+          </div>
+          <p class="mt-5 text-[14px] text-white/60">Delivered through MCP, so agents pull approved specs and context directly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="loop" class="scroll-mt-24 bg-white py-24 sm:py-32">
+    <div class="container-x flex flex-col gap-14">
+      <SectionHeading align="split" eyebrow="Closed-Loop" title={'Every decision teaches <span class="mark">the next one.</span>'} lead="Evidence becomes a decision, the decision becomes a spec, the shipped work becomes a result, and the result goes back into memory." />
+      <LoopCycle tone="light" />
+    </div>
+  </section>
+
+  <section id="memory" class="scroll-mt-24 bg-ink py-24 text-white sm:py-32">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div class="flex flex-col gap-6" data-reveal>
+        <span class="eyebrow text-mars">Memory Explorer</span>
+        <h2 class="h-section">Ask why. <span class="mark">Get the receipts.</span></h2>
+        <p class="lead text-white/72">Ask "Why did we make this decision?" and get the answer with the source Slack thread, the PR and the reasoning chain, months later, even after the people involved have moved on.</p>
+        <a href="/faq" class="link-arrow text-white">How memory stays accurate</a>
+      </div>
+      <div class="chat flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8" data-reveal>
+        <div class="msg q self-end rounded-2xl rounded-br-md bg-white px-5 py-3 text-[15px] text-ink">Why did we defer SAML in Q3?</div>
+        <div class="msg a flex gap-3">
+          <img src="/images/mark-light.png" alt="" class="mt-1 h-7 w-7 shrink-0" />
+          <div class="flex flex-col gap-3 text-[15px] leading-relaxed text-white/85">
+            <p><strong class="text-white">Decision D-112</strong> deferred SAML because 5 of the 6 accounts asking for SSO used Google Workspace, and SAML needed a vendor security review. It was superseded by <strong class="text-white">D-131</strong>.</p>
+            <div class="src flex flex-wrap gap-2 text-[13px]">
+              <span class="chip bg-white/10"><img src="/images/icons/slack.png" alt="" class="h-4 w-4" />#product · Aug 14</span>
+              <span class="chip bg-white/10"><img src="/images/icons/github.png" alt="" class="h-4 w-4 rounded-full bg-white" />PR #482</span>
+              <span class="chip bg-white/10"><img src="/images/icons/intercom.png" alt="" class="h-4 w-4" />6 accounts</span>
+              <span class="chip bg-mars/90 text-white">Reasoning chain →</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-right font-mono text-[11px] text-white/40">Illustrative example</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-ink pb-24 text-white sm:pb-32">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+      <div data-reveal><OrbitSystem /></div>
+      <div class="flex flex-col gap-5" data-reveal>
+        <span class="eyebrow text-mars">Knowledge graph</span>
+        <h2 class="h-section">Bring everything into <span class="mark">one Orbit.</span></h2>
+        <ul class="mt-2 flex flex-col divide-y divide-white/10 border-y border-white/10">
+          {orbitInputs.map((x, i) => <li class="flex items-center justify-between py-3.5 text-[17px]"><span>{x}</span><span class="font-mono text-[12px] text-white/45">0{i + 1}</span></li>)}
+        </ul>
+        <p class="text-[15px] leading-relaxed text-white/65">Every validated relationship is written into a permanent knowledge graph. You never have to explain the same context to AI again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" class="scroll-mt-24 bg-cream py-24 sm:py-32">
+    <div class="container-x grid gap-14 lg:grid-cols-[1fr_1.2fr]">
+      <SectionHeading eyebrow="Security" title={'Your memory. <span class="mark">Under your control.</span>'} lead="Orbia reads company knowledge, so safety is designed in from the start, not added later. Nothing becomes memory without a person approving it." link={{ label: 'Security questions', href: '/faq' }} />
+      <ul class="grid gap-3 sm:grid-cols-2" data-reveal-stagger>
+        {security.map((s) => (
+          <li class="flex items-start gap-3 rounded-2xl bg-white p-5 text-[15px] font-medium" data-reveal>
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-[12px] text-white" aria-hidden="true">✓</span>{s}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .chat .msg, .chat .src > * { opacity: 0; transform: translateY(10px); transition: opacity 0.6s, transform 0.6s; }
+    .chat.is-visible .msg, .chat.is-visible .src > * { opacity: 1; transform: none; }
+    .chat.is-visible .a { transition-delay: 0.7s; }
+    .chat.is-visible .src > :nth-child(1) { transition-delay: 1.3s; }
+    .chat.is-visible .src > :nth-child(2) { transition-delay: 1.5s; }
+    .chat.is-visible .src > :nth-child(3) { transition-delay: 1.7s; }
+    .chat.is-visible .src > :nth-child(4) { transition-delay: 1.9s; }
+  }
+</style>

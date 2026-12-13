@@ -1,0 +1,13 @@
+# Orbia
+
+> Orbia is the intelligence layer for AI-native product companies. It connects customer evidence (support tickets, calls, product usage), product decisions and engineering execution in one human-approved knowledge graph, recommends what to build with evidence, remembers why every decision was made, and turns approved decisions into agent-ready specs for coding agents like Cursor and Claude Code.
+
+## Pages
+- [Home](https://get-orbia.com/): overview
+- [Products](https://get-orbia.com/products): dev-ready specs, engineering tickets, decision records
+- [Platform](https://get-orbia.com/platform): integrations, Closed-Loop, Memory Explorer, security
+- [Solutions](https://get-orbia.com/solutions): problems solved, comparison with coding-agent memory, roles
+- [FAQ](https://get-orbia.com/faq): common questions
+- [Company](https://get-orbia.com/company): mission and principles
+- [Blog](https://get-orbia.com/blog): articles
+- [Get a Live Demo](https://get-orbia.com/demo): contact form (company email required)

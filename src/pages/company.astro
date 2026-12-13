@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+import { site } from '@/data/site';
+const principles = [
+  { n: '01', t: 'Evidence over opinion', b: 'Every recommendation shows where it came from. If we cannot point to the source, we do not say it.' },
+  { n: '02', t: 'People decide', b: 'AI suggests, people approve. Nothing enters memory, and no spec reaches an agent, without a human yes.' },
+  { n: '03', t: 'Memory over messages', b: 'Knowledge should outlive the thread it was born in. We keep the why, not just the what.' },
+  { n: '04', t: 'Private by design', b: 'Your data is isolated, encrypted and never used to train models. Trust is the product.' },
+];
+---
+<BaseLayout title="Company" description="Why we are building Orbia: the decision memory for AI-native product teams.">
+  <PageHero
+    eyebrow="Company"
+    title={'We\'re building the <span class="mark">memory</span> of product teams.'}
+    lead="AI made writing code cheap. It did not make deciding what to build any easier. We started Orbia so that every product decision is made with the full picture, and never forgotten."
+    secondary={{ label: 'Our principles', href: '#principles' }}
+  />
+
+  <section class="bg-white py-24 sm:py-32">
+    <div class="container-x grid gap-14 lg:grid-cols-2">
+      <SectionHeading eyebrow="Why now" title={'Code got fast. <span class="mark">Context</span> stayed slow.'} />
+      <div class="flex flex-col gap-6 text-[18px] leading-relaxed text-muted" data-reveal>
+        <p>Coding agents like Cursor and Claude Code can build in hours what used to take weeks. But they build what they are told. The hard part, knowing which problem matters, what customers actually said and what was tried before, still lives in support tools, analytics, Slack threads and people's heads.</p>
+        <p>So teams ship faster and still ship the wrong thing. Or they re-argue a decision made three months ago because nobody can find why it was made.</p>
+        <p class="text-ink">Orbia is the layer in between: a human-approved memory that connects what customers need with what engineering builds, and hands that context to people and agents alike.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ink py-24 text-white sm:py-32">
+    <div class="container-x flex flex-col items-start gap-8" data-reveal>
+      <span class="eyebrow text-mars">Our vision</span>
+      <p class="max-w-[22ch] text-[36px] leading-[1.08] font-semibold tracking-[-0.03em] sm:text-[56px] lg:text-[72px]">Help AI understand not just <span class="mark">how</span> to build, but <span class="mark">what</span> and <span class="mark">why.</span></p>
+    </div>
+  </section>
+
+  <section id="principles" class="scroll-mt-24 bg-cream py-24 sm:py-32">
+    <div class="container-x flex flex-col gap-12">
+      <SectionHeading align="split" eyebrow="Principles" title={'How we build <span class="mark">Orbia.</span>'} lead="Four rules every feature has to pass before it ships." />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
+        {principles.map((p) => (
+          <article class="flex flex-col gap-4 rounded-3xl bg-white p-7" data-reveal>
+            <span class="font-mono text-[13px] text-mars-deep">{p.n}</span>
+            <h3 class="h-card">{p.t}</h3>
+            <p class="text-[15px] leading-relaxed text-muted">{p.b}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-24 sm:py-32">
+    <div class="container-x grid gap-6 md:grid-cols-2">
+      <div class="flex flex-col gap-4 rounded-3xl bg-sand p-8 sm:p-10" data-reveal>
+        <span class="eyebrow text-mars-deep">Design partners</span>
+        <h2 class="text-[30px] leading-tight font-semibold tracking-[-0.02em]">Shape Orbia with us.</h2>
+        <p class="text-[16px] leading-relaxed text-muted">We work closely with a small group of AI-native product teams: early access, a direct line to the founders and real influence on the roadmap.</p>
+        <a href="/demo" class="link-arrow mt-auto pt-2">Apply as a design partner</a>
+      </div>
+      <div class="flex flex-col gap-4 rounded-3xl bg-ink p-8 text-white sm:p-10" data-reveal>
+        <span class="eyebrow text-mars">Contact</span>
+        <h2 class="text-[30px] leading-tight font-semibold tracking-[-0.02em]">Talk to the team.</h2>
+        <p class="text-[16px] leading-relaxed text-white/70">Questions about the product, security or partnerships? Write to us, a founder will reply.</p>
+        <a href={`mailto:${site.email}`} class="link-arrow mt-auto pt-2 text-white">{site.email}</a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

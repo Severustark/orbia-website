@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+interface Props { title: string; updated: string }
+const { title, updated } = Astro.props;
+---
+<BaseLayout title={title} description={`${title} for get-orbia.com`}>
+  <section class="bg-ink pt-40 pb-14 text-white sm:pt-48">
+    <div class="container-x max-w-[820px]">
+      <span class="eyebrow text-mars">Legal</span>
+      <h1 class="mt-4 text-[40px] font-semibold tracking-[-0.035em] sm:text-[56px]">{title}</h1>
+      <p class="mt-4 font-mono text-[12px] text-white/50">Last updated: {updated}</p>
+    </div>
+  </section>
+  <article class="legal container-x max-w-[820px] py-16">
+    <!-- DRAFT: have this text reviewed by legal counsel before launch. -->
+    <p class="mb-10 rounded-2xl bg-mars-soft px-5 py-4 text-[14px] text-[#8a2a12]">This notice is a draft and is being reviewed. For questions, contact <a href="mailto:hello@get-orbia.com">hello@get-orbia.com</a>.</p>
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  .legal { font-size: 17px; line-height: 1.75; }
+  .legal :global(h2) { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 2em 0 0.5em; }
+  .legal :global(p), .legal :global(ul) { margin-bottom: 1em; color: var(--color-ink); }
+  .legal :global(ul) { list-style: disc; padding-left: 1.3em; }
+  .legal :global(a) { color: var(--color-mars-deep); text-decoration: underline; }
+</style>

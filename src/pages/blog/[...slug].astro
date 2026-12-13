@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, others: posts.filter((p) => p.id !== post.id).slice(0, 2) } }));
+}
+const { post, others } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  author: { '@type': 'Organization', name: post.data.author },
+  publisher: { '@type': 'Organization', name: 'Orbia' },
+};
+---
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd)} />
+  <section class="bg-ink pt-40 pb-16 text-white sm:pt-48">
+    <div class="container-x max-w-[860px]">
+      <a href="/blog" class="text-[14px] text-white/60 hover:text-white">← All posts</a>
+      <span class="eyebrow mt-8 block text-mars">{post.data.category}</span>
+      <h1 class="mt-4 text-[38px] leading-[1.06] font-semibold tracking-[-0.035em] sm:text-[56px]">{post.data.title}</h1>
+      <p class="lead mt-5 text-white/70">{post.data.description}</p>
+      <p class="mt-8 font-mono text-[12px] text-white/50">{post.data.author} · {fmt(post.data.date)} · {post.data.readingTime} min read</p>
+    </div>
+  </section>
+  <article class="prose-orbia container-x max-w-[760px] py-16 sm:py-20">
+    <Content />
+  </article>
+  {others.length > 0 && (
+    <section class="border-t border-line bg-cream py-16">
+      <div class="container-x grid gap-4 md:grid-cols-2">
+        {others.map((p) => (
+          <a href={`/blog/${p.id}`} class="flex flex-col gap-2 rounded-3xl bg-white p-7 transition-transform hover:-translate-y-1">
+            <span class="eyebrow text-mars-deep">{p.data.category}</span>
+            <span class="text-[20px] font-semibold tracking-[-0.02em]">{p.data.title}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .prose-orbia { font-size: 18px; line-height: 1.75; color: var(--color-ink); }
+  .prose-orbia :global(h2) { font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; margin: 2.2em 0 0.6em; }
+  .prose-orbia :global(p), .prose-orbia :global(ul), .prose-orbia :global(ol) { margin: 0 0 1.2em; }
+  .prose-orbia :global(ul) { list-style: none; padding: 0; }
+  .prose-orbia :global(ul li) { position: relative; padding-left: 1.4em; margin-bottom: 0.5em; }
+  .prose-orbia :global(ul li)::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 7px; height: 7px; border-radius: 99px; background: var(--color-mars); }
+  .prose-orbia :global(ol) { list-style: decimal; padding-left: 1.3em; }
+  .prose-orbia :global(ol li) { margin-bottom: 0.5em; padding-left: 0.3em; }
+  .prose-orbia :global(ol li::marker) { color: var(--color-mars-deep); font-weight: 600; }
+  .prose-orbia :global(strong) { font-weight: 600; }
+  .prose-orbia :global(a) { color: var(--color-mars-deep); text-decoration: underline; text-underline-offset: 3px; }
+</style>

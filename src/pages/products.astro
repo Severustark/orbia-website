@@ -1,0 +1,190 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+import { artifacts } from '@/data/site';
+const [spec, ticket, decision] = artifacts;
+const specParts = ['Objectives', 'Scope', 'User stories', 'Acceptance criteria', 'Edge cases', 'Dependencies', 'Success metrics', 'Past technical decisions', 'Implementation context'];
+const steps = [
+  { n: '01', t: 'Evidence is validated', b: 'Signals are clustered into problems and a PM approves the links that matter.', o: 'A problem with every source attached' },
+  { n: '02', t: 'A decision is made', b: 'The opportunity is ranked with RICE and evidence count, then approved by a person.', o: 'A decision record with its reasoning' },
+  { n: '03', t: 'The spec is generated', b: 'Orbia writes the spec from the decision, the evidence and the technical history.', o: 'A draft spec with a readiness score' },
+  { n: '04', t: 'You approve, agents build', b: 'Gaps are flagged before work starts. Approved specs go straight to your coding agent.', o: 'A spec your agent can build from' },
+];
+---
+<BaseLayout title="Products" description="Agent-ready artifacts: dev-ready specs, engineering tickets and decision records generated from validated evidence.">
+  <PageHero
+    eyebrow="Orbia products"
+    title={'From validated evidence to <span class="mark">dev-ready</span> work.'}
+    lead="Most specs are written from memory and opinion. Orbia writes them from evidence your team already approved, so the people and agents who build them know exactly what and why."
+    secondary={{ label: 'How it works', href: '#how' }}
+  />
+
+  <!-- Overview strip -->
+  <section class="border-b border-line bg-white">
+    <div class="container-x grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
+      {artifacts.map((a, i) => (
+        <a href={`#${a.id}`} class="group flex flex-col gap-2 py-8 md:px-8 md:first:pl-0" data-reveal>
+          <span class="font-mono text-[12px] text-mars-deep">0{i + 1} · {a.tag.toUpperCase()}</span>
+          <span class="text-[22px] font-semibold tracking-[-0.02em]">{a.title}</span>
+          <span class="link-arrow text-[14px] text-muted group-hover:text-ink">Jump to</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Spec -->
+  <section id="spec" class="scroll-mt-24 bg-cream py-24 sm:py-32">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div class="flex flex-col gap-6" data-reveal>
+        <span class="eyebrow text-mars-deep">01 · {spec.tag}</span>
+        <h2 class="h-section">Idea to implementation <span class="mark">in minutes.</span></h2>
+        <p class="lead text-muted">{spec.body}</p>
+        <ul class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px]">
+          {specParts.map((p) => <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-mars"></span>{p}</li>)}
+        </ul>
+        <p class="rounded-2xl border border-line bg-white p-5 text-[15px] leading-relaxed text-muted"><strong class="text-ink">Readiness score.</strong> Missing scenarios are highlighted before anyone writes code, so PMs can fill the gaps and approve with confidence.</p>
+      </div>
+      <div class="spec-card rounded-3xl bg-white p-6 shadow-[0_40px_100px_-50px_rgba(28,24,21,0.35)] sm:p-8" data-reveal>
+        <div class="flex items-start justify-between gap-4 border-b border-line pb-5">
+          <div>
+            <span class="font-mono text-[12px] text-muted">SPEC-12 · DRAFT</span>
+            <p class="mt-1 text-[20px] font-semibold tracking-[-0.01em]">SSO for team workspaces</p>
+          </div>
+          <div class="relative h-20 w-20 shrink-0">
+            <svg viewBox="0 0 80 80" class="h-20 w-20 -rotate-90" aria-hidden="true">
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#f4efed" stroke-width="7" />
+              <circle class="ring" cx="40" cy="40" r="34" fill="none" stroke="#e05633" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" />
+            </svg>
+            <span class="absolute inset-0 flex flex-col items-center justify-center"><span class="count text-[20px] font-semibold" data-to="86">0</span><span class="text-[9px] font-semibold tracking-widest text-muted">READY</span></span>
+          </div>
+        </div>
+        <dl class="mt-5 flex flex-col gap-4 text-[14px]">
+          <div><dt class="font-mono text-[11px] tracking-widest text-mars-deep">OBJECTIVE</dt><dd class="mt-1">Unblock team rollout for enterprise accounts that require SSO.</dd></div>
+          <div><dt class="font-mono text-[11px] tracking-widest text-mars-deep">ACCEPTANCE CRITERIA</dt>
+            <dd class="mt-1 flex flex-col gap-1.5">
+              <span>✓ Admin can enforce Google SSO for a workspace</span>
+              <span>✓ Members are redirected to SSO on next login</span>
+              <span>✓ Audit log records SSO enforcement changes</span>
+            </dd></div>
+          <div><dt class="font-mono text-[11px] tracking-widest text-mars-deep">PAST DECISIONS</dt><dd class="mt-1">D-112 deferred SAML · superseded by D-131</dd></div>
+          <div class="rounded-xl bg-mars-soft p-3.5"><dt class="font-mono text-[11px] tracking-widest text-mars-deep">MISSING SCENARIOS · 2</dt>
+            <dd class="mt-1 flex flex-col gap-1"><span>⚠ Existing users with password login</span><span>⚠ Guests outside the company domain</span></dd></div>
+        </dl>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+          <span class="text-[13px] text-muted">Evidence: 14 mentions · 6 accounts</span>
+          <span class="chip bg-ink text-white">Send to Claude Code →</span>
+        </div>
+        <p class="mt-3 text-right font-mono text-[11px] text-muted">Illustrative example</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticket -->
+  <section id="ticket" class="scroll-mt-24 bg-white py-24 sm:py-32">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div class="order-2 rounded-3xl bg-navy p-6 text-white sm:p-8 lg:order-1" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="flex items-center gap-2 font-mono text-[12px] text-white/60"><img src="/images/icons/linear.png" alt="" class="h-5 w-5" /> ENG-412</span>
+          <span class="chip bg-white/10 text-white">Ready to assign</span>
+        </div>
+        <p class="mt-4 text-[22px] font-semibold tracking-[-0.01em]">Enforce Google SSO per workspace</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-[12px]">
+          <span class="chip bg-mars text-white">Urgent</span><span class="chip bg-white/10">auth</span><span class="chip bg-white/10">enterprise</span><span class="chip bg-white/10">Cycle 24</span>
+        </div>
+        <div class="mt-6 flex flex-col gap-2 text-[14px] text-white/85">
+          <span class="font-mono text-[11px] tracking-widest text-white/50">ACCEPTANCE CRITERIA</span>
+          <label class="flex gap-2.5"><input type="checkbox" class="mt-0.5 accent-[#e05633]" checked disabled /> Admin toggle in workspace settings</label>
+          <label class="flex gap-2.5"><input type="checkbox" class="mt-0.5 accent-[#e05633]" disabled /> Redirect members on next login</label>
+          <label class="flex gap-2.5"><input type="checkbox" class="mt-0.5 accent-[#e05633]" disabled /> Audit log entry on change</label>
+        </div>
+        <div class="mt-6 flex flex-col gap-2 border-t border-white/10 pt-5 text-[13px]">
+          <span class="font-mono text-[11px] tracking-widest text-white/50">LINKED EVIDENCE</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="chip bg-white/10"><img src="/images/icons/intercom.png" alt="" class="h-4 w-4" />8 conversations</span>
+            <span class="chip bg-white/10"><img src="/images/icons/slack.png" alt="" class="h-4 w-4" />#product thread</span>
+            <span class="chip bg-white/10">D-131</span>
+          </div>
+        </div>
+        <p class="mt-4 text-right font-mono text-[11px] text-white/45">Illustrative example</p>
+      </div>
+      <div class="order-1 flex flex-col gap-6 lg:order-2" data-reveal>
+        <span class="eyebrow text-mars-deep">02 · {ticket.tag}</span>
+        <h2 class="h-section">A ticket that's <span class="mark">ready to assign.</span></h2>
+        <p class="lead text-muted">{ticket.body}</p>
+        <div class="grid grid-cols-2 gap-3 text-[15px]">
+          {['Priority', 'Labels', 'Acceptance criteria', 'Linked evidence', 'Implementation context', 'One-click Linear import'].map((x) => <span class="rounded-xl bg-sand px-4 py-3 font-medium">{x}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Decision -->
+  <section id="decision" class="scroll-mt-24 bg-ink py-24 text-white sm:py-32">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div class="flex flex-col gap-6" data-reveal>
+        <span class="eyebrow text-mars">03 · {decision.tag}</span>
+        <h2 class="h-section">Decisions with a <span class="mark">memory.</span></h2>
+        <p class="lead text-white/72">{decision.body}</p>
+        <p class="text-[15px] leading-relaxed text-white/60">When a newer decision changes the picture, Orbia links the two and marks the old one as superseded, so nobody builds on a decision that no longer holds.</p>
+      </div>
+      <div class="rounded-3xl bg-white p-6 text-ink sm:p-8" data-reveal>
+        <div class="flex items-center justify-between border-b border-line pb-4">
+          <span class="font-mono text-[12px] text-muted">D-131</span>
+          <span class="chip bg-[#e6f4ea] text-[#1e6b3a]">Approved</span>
+        </div>
+        <p class="mt-4 text-[22px] font-semibold tracking-[-0.01em]">Ship Google SSO before SAML</p>
+        <div class="mt-5 grid gap-4 text-[14px]">
+          <div><span class="font-mono text-[11px] tracking-widest text-mars-deep">DECIDED</span><p class="mt-1">Build Google Workspace SSO first; revisit SAML next quarter.</p></div>
+          <div><span class="font-mono text-[11px] tracking-widest text-mars-deep">CONSIDERED</span><p class="mt-1">SAML first · Both at once · Do nothing this quarter</p></div>
+          <div><span class="font-mono text-[11px] tracking-widest text-mars-deep">WHY</span><p class="mt-1">5 of 6 blocked accounts use Google Workspace; SAML needs a vendor review.</p></div>
+          <div class="flex flex-wrap gap-2 pt-1"><span class="chip bg-sand">Supersedes D-112</span><span class="chip bg-sand">Approved by PM</span><span class="chip bg-sand">14 sources</span></div>
+        </div>
+        <p class="mt-4 text-right font-mono text-[11px] text-muted">Illustrative example</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section id="how" class="scroll-mt-24 bg-white py-24 sm:py-32">
+    <div class="container-x flex flex-col gap-14">
+      <SectionHeading align="split" eyebrow="How it works" title={'Writing specs is easy. <span class="mark">Writing the right one</span> is hard.'} lead="Every artifact Orbia produces traces back to evidence a person approved. Here is the path from signal to spec." link={{ label: 'See the full Closed-Loop', href: '/platform#loop' }} />
+      <ol class="grid gap-4 md:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
+        {steps.map((s) => (
+          <li class="flex flex-col gap-4 rounded-3xl bg-sand p-7" data-reveal>
+            <span class="font-mono text-[13px] text-mars-deep">{s.n}</span>
+            <h3 class="h-card">{s.t}</h3>
+            <p class="text-[15px] leading-relaxed text-muted">{s.b}</p>
+            <p class="mt-auto border-t border-line pt-4 font-mono text-[12px] tracking-wide text-muted">OUTPUT: <span class="text-ink">{s.o}</span></p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CTASection title={'See your first spec <span class="text-ink">on your own data.</span>'} />
+</BaseLayout>
+
+<style>
+  .spec-card .ring { transition: stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) 0.3s; }
+  .spec-card.is-visible .ring { stroke-dashoffset: 29.9; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.count').forEach((el) => {
+    const to = Number(el.dataset.to);
+    const card = el.closest('[data-reveal]')!;
+    const run = () => {
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0 - 300) / 1600);
+        if (t > 0) el.textContent = String(Math.round(to * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    new MutationObserver((_, obs) => { if (card.classList.contains('is-visible')) { run(); obs.disconnect(); } }).observe(card, { attributes: true, attributeFilter: ['class'] });
+    if (card.classList.contains('is-visible')) run();
+  });
+</script>

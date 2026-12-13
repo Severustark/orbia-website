@@ -1,0 +1,107 @@
+---
+import { nav } from '@/data/site';
+interface Props { darkHero?: boolean }
+const { darkHero = true } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header id="site-header" data-dark={darkHero ? 'true' : 'false'} class="fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300">
+  <a href="/demo" class="announce block bg-black py-2 text-center text-[13px] font-medium text-white/90 transition-[margin] duration-300 hover:text-white">
+    Meet Orbia, get a demo <span aria-hidden="true">↗</span>
+  </a>
+  <div class="bar transition-[background-color,backdrop-filter,border-color] duration-300 border-b border-transparent">
+    <div class="container-x flex h-[68px] items-center gap-6">
+      <a href="/" class="shrink-0" aria-label="Orbia home">
+        <img src="/images/orbia-logo-light.png" alt="Orbia" width="83" height="32" class="h-8 w-auto" />
+      </a>
+
+      <nav aria-label="Main" class="ml-auto hidden items-center gap-1 lg:flex">
+        {nav.map((item) => (
+          <div class="group relative">
+            <a
+              href={item.href}
+              class:list={['flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors hover:text-white', isActive(item.href) ? 'text-white' : 'text-white/75']}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+              {item.children && (
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" class="transition-transform group-hover:rotate-180 group-focus-within:rotate-180"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+              )}
+            </a>
+            {item.children && (
+              <div class="invisible absolute left-1/2 top-full z-10 w-[360px] -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                <div class="rounded-2xl border border-white/10 bg-ink-2/95 p-2 shadow-2xl backdrop-blur-xl">
+                  {item.children.map((c) => (
+                    <a href={c.href} class="block rounded-xl px-4 py-3 transition-colors hover:bg-white/5">
+                      <span class="block text-[15px] font-semibold text-white">{c.label}</span>
+                      <span class="block text-[13px] text-white/60">{c.desc}</span>
+                    </a>
+                  ))}
+                  <a href={item.href} class="mt-1 flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 text-[13px] font-semibold text-white hover:bg-white/10">
+                    All of {item.label} <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </nav>
+
+      <a href="/demo" class="btn-mars ml-auto hidden !py-2.5 !px-5 sm:inline-flex lg:ml-4">Get a Live Demo</a>
+
+      <button id="menu-toggle" type="button" class="ml-auto -mr-2 flex h-11 w-11 items-center justify-center rounded-full sm:ml-2 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" class="icon-open"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" class="icon-close hidden"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden max-h-[calc(100dvh-100px)] overflow-y-auto border-t border-white/10 bg-ink lg:hidden">
+    <nav aria-label="Mobile" class="container-x flex flex-col py-4">
+      {nav.map((item) => (
+        <div class="border-b border-white/10 py-2">
+          <a href={item.href} class="block py-2 text-[20px] font-semibold">{item.label}</a>
+          {item.children && (
+            <div class="grid gap-1 pb-2 pl-1">
+              {item.children.map((c) => <a href={c.href} class="py-1.5 text-[15px] text-white/70">{c.label}</a>)}
+            </div>
+          )}
+        </div>
+      ))}
+      <a href="/demo" class="btn-mars mt-6">Get a Live Demo</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  #site-header[data-scrolled='true'] .bar,
+  #site-header[data-dark='false'] .bar,
+  #site-header[data-open='true'] .bar {
+    background-color: color-mix(in oklch, var(--color-ink) 86%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-color: rgb(255 255 255 / 0.08);
+  }
+  #site-header[data-scrolled='true'] .announce { margin-top: -36px; }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const onScroll = () => header.setAttribute('data-scrolled', String(window.scrollY > 24));
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    header.setAttribute('data-open', String(open));
+    menu.classList.toggle('hidden', !open);
+    toggle.querySelector('.icon-open')!.classList.toggle('hidden', open);
+    toggle.querySelector('.icon-close')!.classList.toggle('hidden', !open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+  });
+</script>

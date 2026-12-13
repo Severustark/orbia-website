@@ -1,0 +1,33 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: 'left' | 'center' | 'split';
+  tone?: 'light' | 'dark';
+  link?: { label: string; href: string };
+  as?: 'h2' | 'h3';
+}
+const { eyebrow, title, lead, align = 'left', tone = 'light', link, as: Tag = 'h2' } = Astro.props;
+const muted = tone === 'dark' ? 'text-white/70' : 'text-muted';
+const eyebrowColor = tone === 'dark' ? 'text-mars' : 'text-mars-deep';
+---
+{align === 'split' ? (
+  <div class="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16" data-reveal>
+    <div class="flex flex-col gap-4">
+      {eyebrow && <span class:list={['eyebrow', eyebrowColor]}>{eyebrow}</span>}
+      <Tag class="h-section" set:html={title} />
+    </div>
+    <div class="flex flex-col items-start gap-4">
+      {lead && <p class:list={['lead', muted]} set:html={lead} />}
+      {link && <a href={link.href} class:list={['link-arrow', tone === 'dark' ? 'text-white' : 'text-ink']}>{link.label}</a>}
+    </div>
+  </div>
+) : (
+  <div class:list={['flex flex-col gap-4', align === 'center' ? 'items-center text-center mx-auto max-w-[860px]' : 'items-start max-w-[860px]']} data-reveal>
+    {eyebrow && <span class:list={['eyebrow', eyebrowColor]}>{eyebrow}</span>}
+    <Tag class="h-section" set:html={title} />
+    {lead && <p class:list={['lead max-w-[62ch]', muted]} set:html={lead} />}
+    {link && <a href={link.href} class:list={['link-arrow mt-1', tone === 'dark' ? 'text-white' : 'text-ink']}>{link.label}</a>}
+  </div>
+)}

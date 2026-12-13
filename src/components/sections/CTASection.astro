@@ -1,0 +1,29 @@
+---
+interface Props { title?: string; lead?: string }
+const {
+  title = 'Stop losing <span class="text-ink">product context.</span>',
+  lead = 'See how Orbia connects customer evidence, product decisions and engineering execution in one workflow.',
+} = Astro.props;
+---
+<section class="bg-white py-20 sm:py-28">
+  <div class="container-x">
+    <div class="relative isolate overflow-hidden rounded-3xl bg-mars px-6 py-16 text-white sm:px-14 sm:py-24" data-reveal>
+      <img src="/images/mark-light.png" alt="" aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 -z-10 h-[420px] w-[420px] animate-spin-slow opacity-15 sm:h-[560px] sm:w-[560px]" loading="lazy" />
+      <div class="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div class="flex flex-col gap-5">
+          <span class="eyebrow text-ink">Get a Live Demo</span>
+          <h2 class="text-[38px] leading-[1.02] font-semibold tracking-[-0.035em] sm:text-[56px] lg:text-[68px]" set:html={title} />
+          <p class="lead max-w-[48ch] font-semibold text-white">{lead}</p>
+        </div>
+        <form action="/demo" method="get" class="flex w-full flex-col gap-3">
+          <label for="cta-email" class="text-[14px] font-semibold text-ink">Your company email</label>
+          <div class="flex flex-col gap-2 rounded-[28px] bg-white p-2 sm:flex-row sm:rounded-full">
+            <input id="cta-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" class="min-w-0 flex-1 rounded-full bg-transparent px-5 py-3 text-[16px] text-ink placeholder:text-muted focus:outline-none" />
+            <button type="submit" class="btn-dark whitespace-nowrap">Get a Live Demo <span aria-hidden="true">→</span></button>
+          </div>
+          <span class="pl-2 text-[13px] font-medium text-ink">Not a sales pitch. We start with how your team decides today.</span>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+const links = [['Platform', '/platform'], ['Products', '/products'], ['Solutions', '/solutions'], ['FAQ', '/faq'], ['Blog', '/blog']];
+---
+<BaseLayout title="Page not found" noindex>
+  <section class="relative isolate flex min-h-[90vh] items-center overflow-hidden bg-ink text-white">
+    <img src="/images/space-1920.webp" alt="" aria-hidden="true" class="absolute inset-0 -z-10 h-full w-full animate-drift object-cover opacity-60" />
+    <div class="container-x flex flex-col items-start gap-6 pt-28">
+      <span class="eyebrow text-mars">404 · Lost in orbit</span>
+      <h1 class="h-display max-w-[14ch]">This page drifted <span class="mark">out of orbit.</span></h1>
+      <p class="lead text-white/70">The link may be old, or the page moved. These will get you back on course:</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="/" class="btn-mars">Home</a>
+        {links.map(([l, h]) => <a href={h} class="btn-ghost-dark">{l}</a>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+title: 'Why we built Orbia on a knowledge graph'
+description: 'Decisions are relationships. Tables lose them, search flattens them, graphs keep them.'
+date: 2026-11-17
+category: Product
+readingTime: 4
+---
+
+The question product teams struggle with most is not "what did customers say?" It is "**why did we decide this?**" That question is about relationships, and relationships are what a graph is for.
+
+## A decision is a web, not a row
+
+Take a simple decision: *ship Google SSO before SAML.* Behind it sit six enterprise accounts, fourteen support conversations, a Slack thread where the team weighed options, an earlier decision it replaced, and the ticket and pull request that implemented it.
+
+In a spreadsheet or a ticket, those links are lost or buried in comments. In a search index, they are flattened into "documents that mention SSO." In a graph, each one is a node with typed edges: *mentioned by*, *supersedes*, *implemented in*. Ask why, and you can walk the chain.
+
+## Humans approve the edges
+
+A graph built only by an LLM would be fast and wrong in quiet ways. In Orbia, the model proposes a relationship and a person approves it in one click. Approved edges are written to memory permanently; rejected ones teach the model what not to suggest.
+
+## The result
+
+Months later, after people have changed teams, Orbia can still answer "why did we do this?" with the sources, the alternatives and the reasoning, for your team and for your coding agents.

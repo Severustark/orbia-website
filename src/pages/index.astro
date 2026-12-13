@@ -1,0 +1,191 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/ui/PageHero.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import HeroTracker from '@/components/anim/HeroTracker.astro';
+import IntegrationFlow from '@/components/anim/IntegrationFlow.astro';
+import ProblemToggle from '@/components/anim/ProblemToggle.astro';
+import LoopCycle from '@/components/anim/LoopCycle.astro';
+import OrbitSystem from '@/components/anim/OrbitSystem.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+import { pillars, difference, artifacts, faqs, orbitInputs } from '@/data/site';
+const marquee = [...pillars, ...pillars, ...pillars, ...pillars];
+---
+<BaseLayout>
+  <PageHero
+    size="xl"
+    eyebrow="For AI-native product companies"
+    title={'The intelligence layer for your <span class="mark">product.</span>'}
+    lead="Orbia connects customer evidence, product decisions and engineering execution in one memory. It tells your team what to build, proves why, and hands it to your coding agents."
+    secondary={{ label: 'See how it works', href: '/platform' }}
+  >
+    <HeroTracker />
+  </PageHero>
+
+  <!-- Marquee of the four promises -->
+  <div class="overflow-hidden border-y border-white/10 bg-ink py-5 text-white" aria-hidden="true">
+    <div class="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]">
+      {marquee.map((p) => (
+        <span class="chip border border-white/12 bg-white/[0.04] px-5 py-2.5 text-[15px] text-white/85"><span class="h-1.5 w-1.5 rounded-full bg-mars"></span>{p.label}</span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Meet Orbia + integration flow -->
+  <section class="bg-cream py-24 sm:py-32">
+    <div class="container-x flex flex-col gap-14">
+      <SectionHeading
+        align="split"
+        eyebrow="Meet Orbia"
+        title={'Shipping got fast. <span class="mark">Product context</span> didn\'t.'}
+        lead="Stop losing product context. Orbia pulls raw signals from the tools you already use, links them in one human-approved memory, and turns them into context any AI agent can build from."
+        link={{ label: 'Explore the platform', href: '/platform#integrations' }}
+      />
+      <div class="rounded-3xl bg-white p-4 shadow-[0_30px_80px_-40px_rgba(28,24,21,0.25)] sm:p-8" data-reveal>
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-3 px-2">
+          <span class="text-[17px] font-semibold tracking-[-0.01em]">Works with the tools you already use.</span>
+          <span class="font-mono text-[12px] text-muted">RAW SIGNALS IN · <span class="text-mars-deep">CONTEXT OUT</span></span>
+        </div>
+        <IntegrationFlow />
+      </div>
+    </div>
+  </section>
+
+  <!-- Problems → results -->
+  <section class="bg-white py-24 sm:py-32">
+    <div class="container-x flex flex-col gap-12">
+      <SectionHeading
+        align="split"
+        eyebrow="Turn company knowledge into product decisions"
+        title={'Collecting feedback is easy. <span class="mark">Deciding with it</span> is hard.'}
+        lead="Decisions are made with half the context, then forgotten. Flip each card to see what changes with Orbia."
+        link={{ label: 'See all solutions', href: '/solutions' }}
+      />
+      <ProblemToggle />
+    </div>
+  </section>
+
+  <!-- Solution statement -->
+  <section class="bg-navy py-24 text-white sm:py-32">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
+      <div class="flex flex-col gap-5" data-reveal>
+        <span class="eyebrow text-mars">Solution</span>
+        <h2 class="h-section">Validated evidence in. <span class="mark">Implementation-ready</span> spec out.</h2>
+        <p class="lead text-white/75">Orbia generates an implementation-ready spec from validated evidence and product decisions: objectives, scope, acceptance criteria, historical technical decisions and implementation context. Missing scenarios are flagged with a readiness score, so PMs review and approve before it goes to Claude Code or Cursor via MCP.</p>
+        <a href="/products#spec" class="link-arrow text-white">See a dev-ready spec</a>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 font-mono text-[13px] leading-[1.9] text-white/80 sm:p-8" data-reveal>
+        <div class="mb-4 flex items-center justify-between">
+          <span class="text-white">spec/sso-team-workspaces.md</span>
+          <span class="rounded-full bg-mars px-3 py-1 text-[12px] font-semibold text-white">Readiness 86%</span>
+        </div>
+        <p><span class="text-mars">## Objective</span><br />Unblock team rollout for enterprise accounts.</p>
+        <p class="mt-3"><span class="text-mars">## Evidence</span><br />14 mentions · 6 accounts · Intercom, Slack</p>
+        <p class="mt-3"><span class="text-mars">## Past decisions</span><br />D-112 deferred SAML (superseded by D-131)</p>
+        <p class="mt-3"><span class="text-mars">## Missing scenarios</span><br /><span class="text-[#ffb59d]">⚠ Existing users with password login</span></p>
+        <p class="mt-4 text-white/45">Illustrative example</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closed-Loop -->
+  <section class="bg-ink py-24 text-white sm:py-32">
+    <div class="container-x flex flex-col gap-14">
+      <SectionHeading
+        tone="dark"
+        align="split"
+        eyebrow="Closed-Loop"
+        title={'Evidence in. Decisions out. <span class="mark">Nothing lost</span> in between.'}
+        lead="Six steps, one memory. Every step keeps a link back to where it came from, and every outcome teaches the next decision."
+        link={{ label: 'How the loop works', href: '/platform#loop' }}
+      />
+      <LoopCycle tone="dark" />
+    </div>
+  </section>
+
+  <!-- The Orbia difference -->
+  <section class="bg-white py-24 sm:py-32">
+    <div class="container-x flex flex-col gap-12">
+      <SectionHeading
+        align="split"
+        eyebrow="The Orbia difference"
+        title={'Agents ask every time. <span class="mark">Orbia remembers.</span>'}
+        lead={difference.intro}
+        link={{ label: 'Compare in detail', href: '/solutions#difference' }}
+      />
+      <div class="grid gap-4 md:grid-cols-2" data-reveal-stagger>
+        <article class="flex flex-col gap-5 rounded-3xl bg-sand p-8 sm:p-10" data-reveal>
+          <span class="eyebrow text-muted">{difference.agents.label}</span>
+          <h3 class="text-[28px] leading-tight font-semibold tracking-[-0.02em]">{difference.agents.title}</h3>
+          <p class="text-[15px] leading-relaxed text-muted">{difference.agents.body}</p>
+          <ul class="mt-2 flex flex-col gap-3 border-t border-line pt-5">
+            {difference.agents.points.map((pt) => <li class="flex gap-3 text-[15px] text-muted"><span class="text-muted">−</span>{pt}</li>)}
+          </ul>
+        </article>
+        <article class="flex flex-col gap-5 rounded-3xl bg-ink p-8 text-white sm:p-10" data-reveal>
+          <span class="eyebrow text-mars">{difference.orbia.label}</span>
+          <h3 class="text-[28px] leading-tight font-semibold tracking-[-0.02em]">{difference.orbia.title}</h3>
+          <p class="text-[15px] leading-relaxed text-white/70">{difference.orbia.body}</p>
+          <ul class="mt-2 flex flex-col gap-3 border-t border-white/10 pt-5">
+            {difference.orbia.points.map((pt) => <li class="flex gap-3 text-[15px]"><span class="font-semibold text-mars">+</span>{pt}</li>)}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- One Orbit -->
+  <section class="relative overflow-hidden bg-ink py-24 text-white sm:py-32">
+    <img src="/images/space-1280.webp" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-35" loading="lazy" />
+    <div class="container-x relative grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
+      <div class="flex flex-col gap-5" data-reveal>
+        <span class="eyebrow text-mars">One memory</span>
+        <h2 class="h-section">Bring everything into <span class="mark">one Orbit.</span></h2>
+        <p class="lead text-white/72">{orbitInputs.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Five worlds that never talk to each other, linked in one knowledge graph that remembers.</p>
+        <a href="/platform#memory" class="link-arrow text-white">Inside the memory</a>
+      </div>
+      <div data-reveal><OrbitSystem /></div>
+    </div>
+  </section>
+
+  <!-- Agent-ready artifacts -->
+  <section class="bg-cream py-24 sm:py-32">
+    <div class="container-x flex flex-col gap-12">
+      <SectionHeading align="split" eyebrow="Orbia platform" title={'Agent-ready <span class="mark">artifacts.</span>'} lead="Every approved decision becomes work your team, and your agents, can pick up right away." link={{ label: 'See all products', href: '/products' }} />
+      <div class="grid gap-4 md:grid-cols-3" data-reveal-stagger>
+        {artifacts.map((a, i) => (
+          <a href={`/products#${a.id}`} class="group flex flex-col overflow-hidden rounded-3xl bg-white transition-transform duration-300 hover:-translate-y-1" data-reveal>
+            <div class:list={['relative h-44 overflow-hidden', i === 0 ? 'bg-mars' : i === 1 ? 'bg-navy' : 'bg-ink']}>
+              <img src="/images/mark-light.png" alt="" aria-hidden="true" class="absolute -bottom-16 -right-10 h-56 w-56 opacity-20 transition-transform duration-700 group-hover:rotate-45" loading="lazy" />
+              <span class="chip absolute left-5 top-5 bg-white text-ink">{a.tag}</span>
+            </div>
+            <div class="flex flex-1 flex-col gap-3 p-7">
+              <h3 class="h-card">{a.title}</h3>
+              <p class="text-[15px] leading-relaxed text-muted">{a.body}</p>
+              <span class="link-arrow mt-auto pt-3 text-[15px]">Learn more</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ teaser -->
+  <section class="bg-white py-24 sm:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+      <SectionHeading eyebrow="FAQ" title="Questions teams ask first." link={{ label: 'All questions', href: '/faq' }} />
+      <div class="flex flex-col gap-3" data-reveal>
+        {faqs.slice(0, 4).map((f, i) => (
+          <details class="group rounded-2xl bg-sand px-6 py-5 open:bg-ink open:text-white" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-[17px] font-semibold">
+              {f.q}<span class="text-[22px] text-mars transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pt-3 text-[15px] leading-relaxed text-white/75">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

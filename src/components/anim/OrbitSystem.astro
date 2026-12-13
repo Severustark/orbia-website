@@ -1,0 +1,57 @@
+---
+/** "Bring everything into one Orbit": inputs orbit the Orbia mark; data dots fall inward. */
+import { orbitInputs } from '@/data/site';
+const n = orbitInputs.length;
+---
+<div class="orbit relative mx-auto aspect-square w-full max-w-[620px]" aria-label={`Inputs orbiting Orbia: ${orbitInputs.join(', ')}`} role="img">
+  <div class="absolute inset-0 rounded-full border border-white/10"></div>
+  <div class="absolute inset-[16%] rounded-full border border-white/10"></div>
+  <div class="absolute inset-[32%] rounded-full border border-dashed border-white/15"></div>
+  <div class="absolute inset-[38%] rounded-full bg-[radial-gradient(circle,rgba(224,86,51,0.55),rgba(224,86,51,0)_70%)] blur-xl"></div>
+
+  <div class="spin absolute inset-0">
+    {orbitInputs.map((label, k) => (
+      <>
+        <span class="dot" style={`--a:${(360 / n) * k - 90}deg; --d:${k * 0.7}s`} aria-hidden="true"></span>
+        <span class="node" style={`--a:${(360 / n) * k - 90}deg`}>
+          <span class="center"><span class="counter"><span class="chip-inner">{label}</span></span></span>
+        </span>
+      </>
+    ))}
+  </div>
+
+  <div class="absolute left-1/2 top-1/2 flex h-[26%] w-[26%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink ring-1 ring-white/15">
+    <img src="/images/mark-light.png" alt="" class="h-[62%] w-[62%] animate-spin-slow" loading="lazy" />
+  </div>
+</div>
+
+<style>
+  .orbit { container-type: inline-size; }
+  .spin { animation: spin 70s linear infinite; }
+  .node {
+    position: absolute; left: 50%; top: 50%;
+    transform: rotate(var(--a)) translateX(42cqw) rotate(calc(-1 * var(--a)));
+  }
+  .center { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
+  .counter { display: block; animation: spin 70s linear infinite reverse; }
+  .chip-inner {
+    display: inline-block; white-space: nowrap;
+    background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16);
+    backdrop-filter: blur(8px); color: #fff; border-radius: 999px;
+    padding: 0.5em 1em; font-size: clamp(11px, 2.4cqw, 15px); font-weight: 500;
+  }
+  .dot {
+    position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px;
+    border-radius: 999px; background: var(--color-mars); box-shadow: 0 0 12px 3px rgba(224, 86, 51, 0.7);
+    animation: inward 2.8s cubic-bezier(.5,0,.8,.6) infinite; animation-delay: var(--d);
+    opacity: 0;
+  }
+  @keyframes inward {
+    0% { transform: rotate(var(--a)) translateX(38cqw); opacity: 0; background: #b8aea6; box-shadow: none; }
+    15% { opacity: 1; }
+    55% { background: #b8aea6; box-shadow: none; }
+    80% { background: var(--color-mars); box-shadow: 0 0 12px 3px rgba(224, 86, 51, 0.7); opacity: 1; }
+    100% { transform: rotate(var(--a)) translateX(12cqw); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dot { display: none; } }
+</style>

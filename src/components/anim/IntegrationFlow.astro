@@ -1,0 +1,224 @@
+---
+/**
+ * Animated "tools → Orbia Intelligence Layer → agents" diagram.
+ * Raw signals leave the (grayscale) source tools as gray dots, get processed in
+ * the Orbia layer, and leave as mars-colored dots that light the agent icons up
+ * in full color. Pure SVG + a small rAF loop; static and fully colored when the
+ * visitor prefers reduced motion.
+ */
+import { sourceTools, agentTools, toolNames } from '@/data/site';
+
+const W = 1200;
+const srcX = sourceTools.map((_, i) => 60 + i * 108);
+const box = { x: 440, y: 300, w: 320, h: 110 };
+const inPorts = sourceTools.map((_, i) => 540 + i * 12);
+const r = 12;
+
+const inPath = (i: number) => {
+  const x = srcX[i];
+  const p = inPorts[i];
+  if (i === 5) return `M ${x} 160 V ${box.y - 4}`;
+  const lane = 196 + Math.abs(i - 5) * 9;
+  const s = p > x ? 1 : -1;
+  return `M ${x} 160 V ${lane - r} Q ${x} ${lane} ${x + s * r} ${lane} H ${p - s * r} Q ${p} ${lane} ${p} ${lane + r} V ${box.y - 4}`;
+};
+
+const agX = agentTools.map((_, j) => 600 + (j - 2) * 180);
+const outPorts = agentTools.map((_, j) => 560 + j * 20);
+const agY = 512;
+const outPath = (j: number) => {
+  const q = outPorts[j];
+  const x = agX[j];
+  if (j === 2) return `M ${q} ${box.y + box.h} V ${agY - 6}`;
+  const lane = j === 0 || j === 4 ? 448 : 468;
+  const s = x > q ? 1 : -1;
+  return `M ${q} ${box.y + box.h} V ${lane - r} Q ${q} ${lane} ${q + s * r} ${lane} H ${x - s * r} Q ${x} ${lane} ${x} ${lane + r} V ${agY - 6}`;
+};
+const chips = ['PM & Engineering Approval', 'Continuous Learning Loop', 'Editable History-Diff'];
+---
+<div class="flow-wrap -mx-5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" data-flow>
+  <svg viewBox={`0 0 ${W} 640`} class="block h-auto w-full min-w-[860px]" role="img" aria-labelledby="flow-title flow-desc">
+    <title id="flow-title">Orbia Intelligence Layer</title>
+    <desc id="flow-desc">Signals from Intercom, Zendesk, Slack, GitHub, Amplitude, Mixpanel, Linear, Jira, Notion, Asana and Confluence flow into the Orbia Intelligence Layer, where they are linked and approved, then delivered as context to Cursor, Claude Code, GitHub Copilot, Devin and OpenAI Codex.</desc>
+    <defs>
+      <filter id="flow-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1c1815" flood-opacity="0.08" /></filter>
+      <filter id="flow-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+      <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="#c9c1ba" stroke-width="1.6" /></marker>
+      <radialGradient id="flow-core" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#e05633" stop-opacity="0.55" /><stop offset="1" stop-color="#e05633" stop-opacity="0" /></radialGradient>
+    </defs>
+
+    <g class="paths" fill="none" stroke="#d9d2cc" stroke-width="1.5">
+      {sourceTools.map((_, i) => <path class="flow-in" d={inPath(i)} marker-end="url(#flow-arrow)" />)}
+      {agentTools.map((_, j) => <path class="flow-out" d={outPath(j)} marker-end="url(#flow-arrow)" />)}
+    </g>
+
+    {sourceTools.map((t, i) => (
+      <g class="flow-tile src" data-i={i} transform={`translate(${srcX[i] - 38} 40)`}>
+        <rect width="76" height="76" rx="18" fill="#fff" stroke="#e7e1dc" filter="url(#flow-shadow)" />
+        <image class="icon-gray" href={`/images/icons/${t}.png`} x="16" y="16" width="44" height="44" />
+        <image class="icon-color" href={`/images/icons/${t}.png`} x="16" y="16" width="44" height="44" />
+        <text x="38" y="104" text-anchor="middle" class="lbl">{toolNames[t]}</text>
+      </g>
+    ))}
+
+    <g class="core" transform={`translate(${box.x} ${box.y})`}>
+      <circle class="core-glow" cx={box.w / 2} cy={box.h / 2} r="120" fill="url(#flow-core)" />
+      <rect class="core-ring" x="-6" y="-6" width={box.w + 12} height={box.h + 12} rx="24" fill="none" stroke="#e05633" stroke-width="2" />
+      <rect width={box.w} height={box.h} rx="20" fill="#1c1815" />
+      <image href="/images/mark-light.png" x="26" y="31" width="48" height="48" class="core-mark" />
+      <text x="92" y="50" fill="#fff" font-size="22" font-weight="600" letter-spacing="-0.4">Orbia</text>
+      <text x="92" y="76" fill="rgba(255,255,255,.72)" font-size="15">Intelligence Layer</text>
+      <text x="92" y="96" class="core-status" fill="#e05633" font-size="11" letter-spacing="1.6">LINKING SIGNALS</text>
+    </g>
+
+    {chips.map((c, k) => (
+      <g transform={`translate(${box.x + box.w + 20} ${box.y + 2 + k * 38})`} class="chip-g">
+        <rect width={c.length * 7.4 + 44} height="30" rx="15" fill="#f4efed" stroke="#e7e1dc" />
+        {k === 0 ? <circle cx="16" cy="15" r="7" fill="#1c1815" /> : <circle cx="16" cy="15" r="4" fill="#e05633" />}
+        {k === 0 && <path d="M12.5 15l2.4 2.3 4.4-4.6" fill="none" stroke="#fff" stroke-width="1.6" />}
+        <text x="32" y="20" font-size="13" fill="#1c1815">{c}</text>
+      </g>
+    ))}
+
+    {agentTools.map((t, j) => (
+      <g class="flow-tile agent" data-j={j} transform={`translate(${agX[j] - 38} ${agY})`}>
+        <rect width="76" height="76" rx="18" fill="#fff" stroke="#e7e1dc" filter="url(#flow-shadow)" />
+        <image class="icon-gray" href={`/images/icons/${t}.png`} x="14" y="14" width="48" height="48" />
+        <image class="icon-color" href={`/images/icons/${t}.png`} x="14" y="14" width="48" height="48" />
+        <text x="38" y="104" text-anchor="middle" class="lbl">{toolNames[t]}</text>
+      </g>
+    ))}
+
+    <g class="particles"></g>
+  </svg>
+</div>
+<p class="mt-2 text-center font-mono text-[11px] tracking-widest text-muted sm:hidden" aria-hidden="true">← SWIPE TO EXPLORE →</p>
+
+<style>
+  .flow-wrap :global(.lbl) { font-size: 14px; fill: #6b625b; font-family: var(--font-sans); }
+  .flow-wrap text { font-family: var(--font-sans); }
+  .flow-wrap .core-status { font-family: var(--font-mono); }
+  .flow-wrap .icon-gray { filter: grayscale(1); opacity: 0.45; transition: opacity 0.5s; }
+  .flow-wrap .icon-color { opacity: 0; transition: opacity 0.6s ease; }
+  .flow-wrap .flow-tile rect { transition: stroke 0.4s; }
+  .flow-wrap .flow-tile.is-on .icon-color { opacity: 1; }
+  .flow-wrap .flow-tile.is-on .icon-gray { opacity: 0; }
+  .flow-wrap .flow-tile.src.is-emit .icon-gray { opacity: 0.95; }
+  .flow-wrap .flow-tile.src.is-emit rect { stroke: #b8aea6; }
+  .flow-wrap .flow-tile.agent.is-on rect { stroke: #e05633; }
+  .flow-wrap .flow-tile.agent.is-on .lbl { fill: #1c1815; font-weight: 600; }
+  .flow-wrap path { transition: stroke 0.4s; }
+  .flow-wrap path.is-hot { stroke: #b8aea6; }
+  .flow-wrap path.flow-out.is-hot { stroke: #e05633; stroke-opacity: 0.6; }
+  .flow-wrap .core-ring { opacity: 0; transform-origin: 160px 55px; transform-box: view-box; }
+  .flow-wrap .core-glow { opacity: 0.15; transition: opacity 0.4s; }
+  .flow-wrap .core.is-pulse .core-glow { opacity: 0.7; }
+  .flow-wrap .core.is-pulse .core-ring { animation: ring 0.9s ease-out; }
+  .flow-wrap .core-mark { transform-origin: 50px 55px; transform-box: view-box; }
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-wrap .core-mark { animation: spin 24s linear infinite; }
+  }
+  @keyframes ring { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) {
+    .flow-wrap .flow-tile.agent .icon-color { opacity: 1; }
+    .flow-wrap .flow-tile.agent .icon-gray { opacity: 0; }
+  }
+</style>
+
+<script>
+  type Particle = { el: SVGCircleElement; path: SVGPathElement; len: number; t0: number; dur: number; done: () => void };
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const statuses = ['LINKING SIGNALS', 'CLUSTERING', 'AWAITING APPROVAL', 'WRITING MEMORY', 'BUILDING SPEC'];
+
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach((root) => {
+    // On narrow screens the diagram scrolls sideways: start centred on the Orbia layer.
+    if (root.scrollWidth > root.clientWidth) root.scrollLeft = (root.scrollWidth - root.clientWidth) / 2;
+    if (reduce) return;
+    const svg = root.querySelector('svg')!;
+    const layer = svg.querySelector<SVGGElement>('.particles')!;
+    const ins = [...svg.querySelectorAll<SVGPathElement>('.flow-in')];
+    const outs = [...svg.querySelectorAll<SVGPathElement>('.flow-out')];
+    const srcTiles = [...svg.querySelectorAll<SVGGElement>('.flow-tile.src')];
+    const agTiles = [...svg.querySelectorAll<SVGGElement>('.flow-tile.agent')];
+    const core = svg.querySelector<SVGGElement>('.core')!;
+    const status = svg.querySelector<SVGTextElement>('.core-status')!;
+    const particles = new Set<Particle>();
+    let running = false;
+    let timer = 0;
+    let statusIdx = 0;
+    const agentTimers = new Map<number, number>();
+
+    const spawn = (path: SVGPathElement, color: string, r: number, dur: number, done: () => void) => {
+      const c = document.createElementNS(SVG_NS, 'circle');
+      c.setAttribute('r', String(r));
+      c.setAttribute('fill', color);
+      c.setAttribute('filter', 'url(#flow-glow)');
+      const p0 = path.getPointAtLength(0);
+      c.setAttribute('cx', String(p0.x));
+      c.setAttribute('cy', String(p0.y));
+      layer.appendChild(c);
+      particles.add({ el: c, path, len: path.getTotalLength(), t0: performance.now(), dur, done });
+    };
+
+    const tick = (now: number) => {
+      for (const p of particles) {
+        const t = Math.min(1, (now - p.t0) / p.dur);
+        const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const pt = p.path.getPointAtLength(e * p.len);
+        p.el.setAttribute('cx', String(pt.x));
+        p.el.setAttribute('cy', String(pt.y));
+        if (t >= 1) { p.el.remove(); particles.delete(p); p.done(); }
+      }
+      if (running || particles.size) requestAnimationFrame(tick);
+    };
+
+    const pulse = () => {
+      core.classList.remove('is-pulse');
+      void core.getBoundingClientRect();
+      core.classList.add('is-pulse');
+      statusIdx = (statusIdx + 1) % statuses.length;
+      status.textContent = statuses[statusIdx];
+    };
+
+    const emit = () => {
+      const i = Math.floor(Math.random() * ins.length);
+      const path = ins[i];
+      const tile = srcTiles[i];
+      tile.classList.add('is-emit');
+      path.classList.add('is-hot');
+      spawn(path, '#9b918a', 4.5, 1500, () => {
+        tile.classList.remove('is-emit');
+        path.classList.remove('is-hot');
+        pulse();
+        const j = Math.floor(Math.random() * outs.length);
+        const out = outs[j];
+        out.classList.add('is-hot');
+        setTimeout(() => spawn(out, '#e05633', 5.5, 1100, () => {
+          out.classList.remove('is-hot');
+          const ag = agTiles[j];
+          ag.classList.add('is-on');
+          clearTimeout(agentTimers.get(j));
+          agentTimers.set(j, window.setTimeout(() => ag.classList.remove('is-on'), 3200));
+        }), 280);
+      });
+    };
+
+    const start = () => {
+      if (running) return;
+      running = true;
+      emit();
+      timer = window.setInterval(emit, 650);
+      requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      running = false;
+      clearInterval(timer);
+    };
+
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? start() : stop()));
+    }, { threshold: 0.15 }).observe(root);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : root.getBoundingClientRect().top < innerHeight && start()));
+  });
+</script>

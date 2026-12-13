@@ -1,0 +1,96 @@
+---
+/** Six-step Closed-Loop: ring diagram + step list. Auto-advances while visible; click to pick a step. */
+import { loop } from '@/data/site';
+interface Props { tone?: 'dark' | 'light' }
+const { tone = 'dark' } = Astro.props;
+const R = 150;
+const C = 2 * Math.PI * R;
+const nodes = loop.map((s, k) => {
+  const a = ((-90 + k * 60) * Math.PI) / 180;
+  return { ...s, x: 200 + R * Math.cos(a), y: 200 + R * Math.sin(a) };
+});
+const dark = tone === 'dark';
+---
+<div class="loop grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16" data-loop data-tone={tone}>
+  <div class="relative mx-auto w-full max-w-[460px]">
+    <svg viewBox="0 0 400 400" class="h-auto w-full" aria-hidden="true">
+      <circle cx="200" cy="200" r={R} fill="none" stroke={dark ? 'rgba(255,255,255,.12)' : '#e7e1dc'} stroke-width="2" />
+      <circle class="loop-progress" cx="200" cy="200" r={R} fill="none" stroke="#e05633" stroke-width="3" stroke-linecap="round"
+        stroke-dasharray={C} stroke-dashoffset={C - C / 6} transform="rotate(-90 200 200)" />
+      {nodes.map((nd, k) => (
+        <g class="loop-node" data-k={k}>
+          <circle cx={nd.x} cy={nd.y} r="22" class="nbg" />
+          <text x={nd.x} y={nd.y + 4.5} text-anchor="middle" class="ntext">{nd.n}</text>
+        </g>
+      ))}
+    </svg>
+    <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+      <span class:list={['eyebrow', dark ? 'text-white/55' : 'text-muted']}>Closed-Loop</span>
+      <span class="loop-center mt-2 max-w-[11ch] text-[24px] leading-tight font-semibold tracking-[-0.02em] sm:text-[28px]">{loop[0].title}</span>
+    </div>
+  </div>
+
+  <ol class="flex flex-col gap-2">
+    {loop.map((s, k) => (
+      <li>
+        <button type="button" class="loop-item w-full rounded-2xl px-5 py-4 text-left transition-colors" data-k={k} aria-expanded={k === 0 ? 'true' : 'false'}>
+          <span class="flex items-baseline gap-4">
+            <span class="font-mono text-[13px] text-mars">{s.n}</span>
+            <span class="loop-title text-[19px] font-semibold tracking-[-0.01em]">{s.title}</span>
+          </span>
+          <span class="loop-body grid">
+            <span class="overflow-hidden">
+              <span class:list={['block pt-2 pl-9 text-[15px] leading-relaxed', dark ? 'text-white/70' : 'text-muted']}>{s.body}</span>
+              <span class:list={['mt-2 block pl-9 font-mono text-[12px] tracking-wide', dark ? 'text-white/55' : 'text-muted']}>OUTPUT: <span class:list={[dark ? 'text-white' : 'text-ink']}>{s.output}</span></span>
+            </span>
+          </span>
+        </button>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .loop .nbg { transition: fill 0.4s, stroke 0.4s; stroke-width: 2; }
+  .loop .ntext { font: 600 13px var(--font-mono); transition: fill 0.4s; }
+  .loop[data-tone='dark'] .nbg { fill: var(--color-ink-2); stroke: rgba(255,255,255,.18); }
+  .loop[data-tone='dark'] .ntext { fill: rgba(255,255,255,.75); }
+  .loop[data-tone='light'] .nbg { fill: #fff; stroke: #e7e1dc; }
+  .loop[data-tone='light'] .ntext { fill: var(--color-muted); }
+  .loop .loop-node.is-active .nbg { fill: var(--color-mars); stroke: var(--color-mars); }
+  .loop .loop-node.is-active .ntext { fill: #fff; }
+  .loop .loop-node.is-done .nbg { stroke: var(--color-mars); }
+  .loop-progress { transition: stroke-dashoffset 0.8s cubic-bezier(.4,0,.2,1); }
+  .loop-body { grid-template-rows: 0fr; transition: grid-template-rows 0.45s ease; }
+  .loop-item[aria-expanded='true'] .loop-body { grid-template-rows: 1fr; }
+  .loop[data-tone='dark'] .loop-item[aria-expanded='true'] { background: rgb(255 255 255 / 0.06); }
+  .loop[data-tone='light'] .loop-item[aria-expanded='true'] { background: var(--color-sand); }
+  .loop[data-tone='dark'] .loop-item:hover { background: rgb(255 255 255 / 0.04); }
+  .loop[data-tone='light'] .loop-item:hover { background: var(--color-cream); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-loop]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLButtonElement>('.loop-item')];
+    const nodes = [...root.querySelectorAll<SVGGElement>('.loop-node')];
+    const prog = root.querySelector<SVGCircleElement>('.loop-progress')!;
+    const center = root.querySelector<HTMLElement>('.loop-center')!;
+    const C = Number(prog.getAttribute('stroke-dasharray'));
+    const titles = items.map((b) => b.querySelector('.loop-title')!.textContent!);
+    let active = 0;
+    let auto = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = 0;
+
+    const set = (k: number) => {
+      active = k;
+      items.forEach((b, i) => b.setAttribute('aria-expanded', String(i === k)));
+      nodes.forEach((n, i) => { n.classList.toggle('is-active', i === k); n.classList.toggle('is-done', i < k); });
+      prog.style.strokeDashoffset = String(C - (C * (k + 1)) / 6);
+      center.textContent = titles[k];
+    };
+    set(0);
+    items.forEach((b, i) => b.addEventListener('click', () => { auto = false; clearInterval(timer); set(i); }));
+    const run = () => { clearInterval(timer); if (auto) timer = window.setInterval(() => set((active + 1) % 6), 3400); };
+    new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? run() : clearInterval(timer))), { threshold: 0.3 }).observe(root);
+  });
+</script>
