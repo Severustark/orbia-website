@@ -2,7 +2,7 @@
 /**
  * "Nothing reaches you raw": a rotating wireframe sphere (the processing pipeline) next to
  * four sample outcomes. Canvas, no library. Pauses off-screen; static under reduced motion.
- * All figures are illustrative and labelled "Sample data".
+ * All figures are illustrative and labelled "Illustrative example".
  */
 const stages = [
   { id: 'masking', label: 'Masking', x: '14%', y: '20%' },
@@ -33,7 +33,7 @@ const items = [
   </svg>
 
   <div class="flex flex-col gap-3.5">
-    <p class="sr-only">Sample outcomes. Each recommendation passes extraction, clustering, scoring, evidence linking and PM review, or is held.</p>
+    <p class="sr-only">Illustrative example. Each recommendation passes extraction, clustering, scoring, evidence linking and PM review, or is held.</p>
     {items.map((it) => (
       <article class="signal-card rounded-xl border border-white/10 bg-ink-2 px-5 py-4 sm:px-6">
         <div class="flex items-start justify-between gap-4">
@@ -44,7 +44,7 @@ const items = [
         <p class="mt-3 text-[14px] leading-snug">
           <span aria-hidden="true" class="text-mars">▪ </span>
           {steps.map((st, j) => (
-            <><span class="signal-step text-mars" data-j={j}>{st}</span>{j < steps.length - 1 && <span class="text-mars/60"> · </span>}</>
+            <><span class="signal-step text-mars" data-j={j}>{st}</span>{j < steps.length - 1 && <span class="text-white/60"> · </span>}</>
           ))}
         </p>
         <p class="mt-1 pl-4 text-[14px] text-white/75">{it.why}</p>
@@ -61,13 +61,13 @@ const items = [
     </article>
   </div>
 </div>
-<p class="mt-8 text-[14px] text-white/55">Every recommendation arrives extracted, clustered, scored and linked to evidence. Or it is held. · Sample data</p>
+<p class="mt-8 text-[14px] text-white/55">Every recommendation arrives extracted, clustered, scored and linked to evidence. Or it is held. · Illustrative example</p>
 
 <style>
   .signal-label.is-on { border-color: #e05633; color: #fff; background: rgba(224, 86, 51, 0.16); }
-  .signal-step { transition: opacity 0.5s ease; }
-  .signal[data-anim] .signal-step { opacity: 0.45; }
-  .signal[data-anim] .signal-step.is-on { opacity: 1; }
+  .signal-step { transition: color 0.5s ease; }
+  /* Unlit steps: white at 60% (7:1 on ink-2); lit steps keep mars (4.7:1). */
+  .signal[data-anim] .signal-step:not(.is-on) { color: rgb(255 255 255 / 0.6); }
   @media (prefers-reduced-motion: reduce) {
     .signal-label, .signal-step { transition: none; }
   }
