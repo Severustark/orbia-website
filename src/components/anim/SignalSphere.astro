@@ -1,0 +1,197 @@
+---
+/**
+ * "Nothing reaches you raw": a rotating wireframe sphere (the processing pipeline) next to
+ * four sample outcomes. Canvas, no library. Pauses off-screen; static under reduced motion.
+ * All figures are illustrative and labelled "Sample data".
+ */
+const stages = [
+  { id: 'masking', label: 'Masking', x: '14%', y: '20%' },
+  { id: 'extraction', label: 'Extraction', x: '62%', y: '6%' },
+  { id: 'clustering', label: 'Clustering', x: '56%', y: '45%' },
+  { id: 'scoring', label: 'Scoring', x: '20%', y: '70%' },
+  { id: 'chain', label: 'Decision chain', x: '62%', y: '84%' },
+];
+const steps = ['Extracted', 'Clustered', 'Scored', 'Linked to evidence', 'PM review'];
+const items = [
+  { title: 'Guided workspace setup', sub: 'Problem · Setup friction', tag: 'Linear', why: 'Why now: 31 mentions, 12 accounts, 3 churned customers' },
+  { title: 'Faster CSV export', sub: 'Problem · Slow export', tag: 'In review', why: 'Why now: 18 mentions, 2 enterprise renewals' },
+  { title: 'SSO for teams', sub: 'Conflicts with the “Defer SSO” decision (March)', tag: 'Stale', why: 'Why now: 7 accounts asked since the decision' },
+];
+---
+<div class="signal grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1.05fr)] lg:gap-6" data-signal>
+  <div class="relative mx-auto aspect-square w-full max-w-[520px]">
+    <canvas class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+    {stages.map((s, k) => (
+      <span class="signal-label absolute rounded-full border border-white/20 bg-ink/85 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.12em] text-white whitespace-nowrap uppercase backdrop-blur-sm transition-colors duration-500 sm:text-[12px]"
+        style={`left:${s.x};top:${s.y}`} data-k={k}>{s.label}</span>
+    ))}
+  </div>
+
+  <svg class="hidden h-[88%] w-full lg:block" viewBox="0 0 56 600" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M52 8 C28 8 30 40 30 90 L30 260 C30 290 22 300 4 300 C22 300 30 310 30 340 L30 510 C30 560 28 592 52 592"
+      fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+  </svg>
+
+  <div class="flex flex-col gap-3.5">
+    <p class="sr-only">Sample outcomes. Each recommendation passes extraction, clustering, scoring, evidence linking and PM review, or is held.</p>
+    {items.map((it) => (
+      <article class="signal-card rounded-xl border border-white/10 bg-ink-2 px-5 py-4 sm:px-6">
+        <div class="flex items-start justify-between gap-4">
+          <h3 class="text-[17px] font-semibold tracking-[-0.01em] text-white sm:text-[18px]">{it.title}</h3>
+          <span class="shrink-0 pt-1 font-mono text-[12px] tracking-[0.1em] text-mars uppercase">› {it.tag}</span>
+        </div>
+        <p class="mt-0.5 text-[14px] text-white/60">{it.sub}</p>
+        <p class="mt-3 text-[14px] leading-snug">
+          <span aria-hidden="true" class="text-mars">▪ </span>
+          {steps.map((st, j) => (
+            <><span class="signal-step text-mars" data-j={j}>{st}</span>{j < steps.length - 1 && <span class="text-mars/60"> · </span>}</>
+          ))}
+        </p>
+        <p class="mt-1 pl-4 text-[14px] text-white/75">{it.why}</p>
+      </article>
+    ))}
+    <article class="rounded-xl border border-dashed border-white/20 px-5 py-4 sm:px-6">
+      <div class="flex items-start justify-between gap-4">
+        <h3 class="text-[17px] font-semibold tracking-[-0.01em] text-white/75 sm:text-[18px]">Dark mode</h3>
+        <span class="shrink-0 pt-1 font-mono text-[12px] tracking-[0.1em] text-white/55 uppercase">› Held</span>
+      </div>
+      <p class="mt-0.5 text-[14px] text-white/55">Problem · Theme request</p>
+      <p class="mt-3 text-[14px] text-white/70"><span aria-hidden="true">▪ </span>Clustered, held before a recommendation was written</p>
+      <p class="mt-1 pl-4 text-[14px] text-white/60">4 mentions, 1 account · confidence 0.32</p>
+    </article>
+  </div>
+</div>
+<p class="mt-8 text-[14px] text-white/55">Every recommendation arrives extracted, clustered, scored and linked to evidence. Or it is held. · Sample data</p>
+
+<style>
+  .signal-label.is-on { border-color: #e05633; color: #fff; background: rgba(224, 86, 51, 0.16); }
+  .signal-step { transition: opacity 0.5s ease; }
+  .signal[data-anim] .signal-step { opacity: 0.45; }
+  .signal[data-anim] .signal-step.is-on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .signal-label, .signal-step { transition: none; }
+  }
+</style>
+
+<script>
+  type P = { x: number; y: number; z: number; big: boolean };
+
+  function fibonacci(n: number): P[] {
+    const pts: P[] = [];
+    const g = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < n; i++) {
+      const y = 1 - (i / (n - 1)) * 2;
+      const r = Math.sqrt(1 - y * y);
+      const t = g * i;
+      pts.push({ x: Math.cos(t) * r, y, z: Math.sin(t) * r, big: i % 9 === 4 });
+    }
+    return pts;
+  }
+
+  function edges(pts: P[], k: number): [number, number][] {
+    const out = new Set<string>();
+    pts.forEach((a, i) => {
+      pts
+        .map((b, j) => ({ j, d: (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2 }))
+        .filter((o) => o.j !== i)
+        .sort((p, q) => p.d - q.d)
+        .slice(0, k)
+        .forEach((o) => out.add(i < o.j ? `${i}-${o.j}` : `${o.j}-${i}`));
+    });
+    return [...out].map((s) => s.split('-').map(Number) as [number, number]);
+  }
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const labels = [...root.querySelectorAll<HTMLElement>('.signal-label')];
+    const cards = [...root.querySelectorAll<HTMLElement>('.signal-card')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const pts = fibonacci(120);
+    const lines = edges(pts, 4);
+    let angle = 0.6, raf = 0, visible = false, last = 0, stage = 0, stageAt = 0, size = 0;
+
+    const resize = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      size = canvas.clientWidth;
+      canvas.width = canvas.height = Math.round(size * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    };
+
+    const project = (p: P) => {
+      const ca = Math.cos(angle), sa = Math.sin(angle), tilt = 0.38, ct = Math.cos(tilt), st = Math.sin(tilt);
+      const x1 = p.x * ca + p.z * sa;
+      const z1 = -p.x * sa + p.z * ca;
+      const y2 = p.y * ct - z1 * st;
+      const z2 = p.y * st + z1 * ct;
+      const R = size * 0.43;
+      return { x: size / 2 + x1 * R, y: size / 2 + y2 * R, z: z2 };
+    };
+
+    function draw() {
+      if (!size) return;
+      ctx.clearRect(0, 0, size, size);
+      const g = ctx.createRadialGradient(size * 0.45, size * 0.42, 0, size / 2, size / 2, size * 0.5);
+      g.addColorStop(0, 'rgba(224,86,51,0.10)');
+      g.addColorStop(1, 'rgba(224,86,51,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, size, size);
+      const pr = pts.map(project);
+      ctx.lineWidth = 1;
+      for (const [a, b] of lines) {
+        const z = (pr[a].z + pr[b].z) / 2;
+        ctx.strokeStyle = `rgba(255,255,255,${0.1 + (z + 1) * 0.28})`;
+        ctx.beginPath();
+        ctx.moveTo(pr[a].x, pr[a].y);
+        ctx.lineTo(pr[b].x, pr[b].y);
+        ctx.stroke();
+      }
+      pr.forEach((p, i) => {
+        const front = (p.z + 1) / 2;
+        const r = (pts[i].big ? 3.4 : 1.6) * (0.6 + front * 0.6);
+        ctx.fillStyle = `rgba(255,255,255,${0.25 + front * 0.75})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    // Masking lights nothing yet; extraction, clustering and scoring add one step each;
+    // the decision chain adds evidence linking and PM review.
+    const LIT = [0, 1, 2, 3, 5];
+    function setStage(s: number) {
+      labels.forEach((l, k) => l.classList.toggle('is-on', k === s));
+      cards.forEach((c) =>
+        c.querySelectorAll<HTMLElement>('.signal-step').forEach((el, j) => el.classList.toggle('is-on', j < LIT[s])),
+      );
+    }
+
+    function frame(t: number) {
+      const dt = last ? Math.min(t - last, 50) : 16;
+      last = t;
+      angle += dt * 0.00012;
+      if (t - stageAt > 1400) { stage = (stage + 1) % labels.length; stageAt = t; setStage(stage); }
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+
+    function start() {
+      if (raf || reduce.matches || !visible) return;
+      root.setAttribute('data-anim', '');
+      last = 0; stageAt = performance.now(); stage = 0; setStage(0);
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      cancelAnimationFrame(raf); raf = 0;
+      if (reduce.matches) { root.removeAttribute('data-anim'); labels.forEach((l) => l.classList.remove('is-on')); draw(); }
+    }
+
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }, { threshold: 0.15 }).observe(root);
+    reduce.addEventListener('change', () => { stop(); start(); });
+    resize();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-signal]').forEach(init);
+</script>

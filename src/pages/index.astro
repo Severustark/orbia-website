@@ -5,6 +5,7 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import HeroTracker from '@/components/anim/HeroTracker.astro';
 import IntegrationFlow from '@/components/anim/IntegrationFlow.astro';
 import ProblemToggle from '@/components/anim/ProblemToggle.astro';
+import SignalSphere from '@/components/anim/SignalSphere.astro';
 import LoopCycle from '@/components/anim/LoopCycle.astro';
 import OrbitSystem from '@/components/anim/OrbitSystem.astro';
 import CTASection from '@/components/sections/CTASection.astro';
@@ -62,6 +63,18 @@ const marquee = [...pillars, ...pillars, ...pillars, ...pillars];
         link={{ label: 'See all solutions', href: '/solutions' }}
       />
       <ProblemToggle />
+    </div>
+  </section>
+
+  <!-- Signal → recommendation -->
+  <section class="bg-ink py-24 text-white sm:py-32">
+    <div class="container-x flex flex-col gap-12">
+      <SectionHeading align="split" tone="dark"
+        eyebrow="From signal to recommendation"
+        title={'Nothing reaches you <span class="mark">raw</span>.'}
+        lead="Every signal is masked, extracted, clustered and scored, then linked to the evidence behind it. What is not strong enough yet is held, not pushed to your queue."
+        link={{ label: 'How the loop works', href: '/platform#loop' }} />
+      <div><SignalSphere /></div>
     </div>
   </section>
 

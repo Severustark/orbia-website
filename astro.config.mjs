@@ -10,7 +10,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://get-orbia.com',
   output: 'static',
-  adapter: netlify(),
+  // Edge-function emulation is dev-only (no netlify/edge-functions here); it needs a matching
+  // local Deno and breaks `astro dev` otherwise. Build and deploy output are unaffected.
+  adapter: netlify({ devFeatures: { images: true, environmentVariables: false, edgeFunctions: false } }),
   integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/api/') })],
   vite: {
     plugins: [tailwindcss()],
